@@ -12,6 +12,11 @@ large API model? Pass marks were written before any training; the answer was no,
 > **Synthetic data only.** No real hotel, guests or clients.
 
 <!-- DEMO-VIDEO -->
+<!-- AI-NARRATED-DEMO:START -->
+<a href="https://vamsialla.com/projects/small-model-routing.html#demo"><img src="docs/video/demo-ai-voice.jpg" alt="Demo video, AI-narrated: the Stage 19 Results Explorer showing the fine-tuned small model's overfitting (100% on familiar phrasing, 80% on new phrasing, 47% on real-style email), a safety emergency missed at a confidence of 0.9997, every pre-registered mark with the failures, the batch run, the cost per 1,000 emails and the latency" width="720"></a>
+
+**Demo video (1:41, AI-narrated):** [watch it with sound on vamsialla.com](https://vamsialla.com/projects/small-model-routing.html#demo) (GitHub can't play MP4 files from a repo) · [download the MP4](docs/video/demo-ai-voice.mp4) · captions burned in ([text](docs/video/demo-ai-voice.srt)). The narrator is an AI voice (Kokoro); my own-voice version will replace it.
+<!-- AI-NARRATED-DEMO:END -->
 
 > **Published snapshot** of a private working repository (one commit, no history). The held-out emails and the per-email held-out answers are not here: only their SHA-256 hashes and the aggregate scores.
 
