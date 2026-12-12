@@ -41,3 +41,21 @@ Not said, on purpose: the arms table (A 91.7%, C 90.0%, D 88.8%) and the spend; 
 - The Explorer runs locally: `python -m streamlit run explorer/streamlit_app.py` (no key, no model), or the hosted one
   once the owner deploys it.
 - Labels on screen at the end: "Simulated client engagement · synthetic data" and, if used, "AI-narrated".
+
+## AI narration (used in docs/video/demo-ai-voice.mp4)
+
+Until I record my own voice, the demo video (1:41) is narrated by an AI voice (Kokoro `af_heart`, local) and labelled "AI-narrated" on screen and here. It was recorded from a local run of the Stage 19 Results Explorer (the commit on main) with Playwright; the captions are the narration, timed to the voice. `/` marks a pause.
+
+| Step | Narration |
+|---|---|
+| intro | Stage nineteen: made-up hotel data, stored results from real runs. / Could a small model, fine-tuned and run on a laptop processor, sort guest emails instead of a big API model? |
+| overfit | I fine-tuned a small open model. / On familiar phrasing it scored a hundred percent; / on new phrasing, eighty; / on real-style email, forty-seven. / It overfit. |
+| miss | The result that matters most: / a guest wrote that a staff member was in their room. / The model called it a complaint, not urgent, with a confidence of zero point nine nine nine seven. |
+| source | Every figure has a Source button that quotes its log row. |
+| decision | So the rule I wrote before training says: use the API. / The personal-data lane isn't ready. |
+| marks | Every mark is shown as measured. / The cascade and four-bit quantization missed their marks, |
+| marks_transfer | and on real-style email, so did the personal-data lane. |
+| batch | Batch passed: / six hundred emails back in a hundred and thirty-eight seconds, at half price, / with no urgent email held back. |
+| cost | The API costs about seventeen cents per thousand emails; / the cascade's server, about a dollar thirty-three. Both are estimates. |
+| latency | On a free machine, the four-bit model takes about four hundred and fifty milliseconds per email, at the ninety-fifth percentile. |
+| close | The honest answer was no, and that's what I'm publishing. |
