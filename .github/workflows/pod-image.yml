@@ -1,0 +1,50 @@
+# $0 check of the GPU pod's image before any paid pod (docs/gpu-plan.md, owner approval item 5, 2026-12-10):
+# pull Stage 15's pinned image by digest, run the pod's install line (--require-hashes), the pip check gate (only
+# the pinned baseline conflicts; a planted conflict must fail), and the real job on a tiny model on CPU (2 steps). Simulated engagement, synthetic data. No secrets, no RunPod, no GPU.
+# Runs only when the pod's code or pins change (the image is large; private-repo minutes are shared).
+name: Pod image
+
+on:
+  pull_request:
+    paths:
+      - requirements-pod.txt
+      - data/pod-pip-check-baseline.txt
+      - scripts/pip_check_gate.py
+      - src/s19/pod/**
+      - src/s19/train.py
+      - scripts/pod.py
+      - scripts/pod_job.py
+      - scripts/train_c.py
+      - scripts/make_tiny_model.py
+      - scripts/pod_image_check.sh
+      - .github/workflows/pod-image.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pod-image-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE: vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1
+
+jobs:
+  image:
+    name: Pod image check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: The image here is the one scripts/pod.py creates pods from
+        run: grep -q "IMAGE = \"$IMAGE\"" scripts/pod.py
+      - name: Room for the image (removes preinstalled SDKs this job does not use, on this runner only)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          docker system prune -af > /dev/null
+          df -h /
+      - name: Pull the pinned image by digest
+        run: docker pull "$IMAGE"
+      - name: Install line, pip check gate + planted conflict, and 2 training steps inside the image (CPU)
+        run: docker run --rm -v "$PWD:/repo:ro" --entrypoint bash "$IMAGE" /repo/scripts/pod_image_check.sh

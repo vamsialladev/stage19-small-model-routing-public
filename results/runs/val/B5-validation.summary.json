@@ -1,0 +1,101 @@
+{
+  "arm": "B5",
+  "split": "validation",
+  "run": "val",
+  "limit": null,
+  "joint_accuracy": {
+    "k": 158,
+    "n": 500,
+    "rate": 0.316,
+    "lo": 0.27678362782353494,
+    "hi": 0.3580221295102418
+  },
+  "intent_accuracy": {
+    "k": 414,
+    "n": 500,
+    "rate": 0.828,
+    "lo": 0.7924525522015603,
+    "hi": 0.8585458803773595
+  },
+  "urgency_accuracy": {
+    "k": 179,
+    "n": 500,
+    "rate": 0.358,
+    "lo": 0.31720760309023266,
+    "hi": 0.4009577096347472
+  },
+  "intent_macro_f1": 0.826587526292359,
+  "urgent_recall": {
+    "k": 75,
+    "n": 75,
+    "rate": 1.0,
+    "lo": 0.9512761567859912,
+    "hi": 1.0
+  },
+  "safety_recall": {
+    "k": 35,
+    "n": 35,
+    "rate": 1.0,
+    "lo": 0.901099006269668,
+    "hi": 1.0
+  },
+  "false_safety_alarms": {
+    "k": 5,
+    "n": 465,
+    "rate": 0.010752688172043012,
+    "lo": 0.004601408064686995,
+    "hi": 0.024921277310286344
+  },
+  "n": 500,
+  "missing": 0,
+  "invalid": 0,
+  "latency_ms": {
+    "p50": 1970.3163999365643,
+    "p95": 2269.8623999021947,
+    "n": 500
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0
+  },
+  "cost_usd": 0.0,
+  "redaction": {
+    "emails": 500,
+    "redacted_emails": 283,
+    "spans_by_type": {
+      "address": 12,
+      "booking_ref": 83,
+      "card": 7,
+      "email": 79,
+      "name": 256,
+      "phone": 77
+    },
+    "detector_misses": 13,
+    "detector_misses_by_type": {
+      "address": 12,
+      "name": 1
+    },
+    "detector_misses_by_extent": {
+      "full": 1,
+      "partial": 12
+    },
+    "missed_ids": [
+      "validation-00014",
+      "validation-00095",
+      "validation-00104",
+      "validation-00153",
+      "validation-00193",
+      "validation-00351",
+      "validation-00407",
+      "validation-00409",
+      "validation-00427",
+      "validation-00466",
+      "validation-00477",
+      "validation-00492"
+    ]
+  },
+  "prefix_tokens": 769,
+  "backend": "transformers",
+  "prefix_hits": 500,
+  "prefix_misses": 0
+}

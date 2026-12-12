@@ -1,0 +1,14 @@
+# The only `pip check` lines the GPU pod accepts (scripts/pip_check_gate.py). Owner decision 2026-12-10.
+# Image: vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1 (scripts/pod.py IMAGE).
+# Any other line, after our install, stops the pod before the job (code 97, PIP_FAILED).
+#
+# 1-5. The image's own conflicts, as pulled (CI "Pod image" run on PR #8, 2026-12-10, before our install).
+vllm 0.34.0 has requirement opentelemetry-api>=1.45.1, but you have opentelemetry-api 1.40.0.
+vllm 0.34.0 has requirement opentelemetry-exporter-otlp>=1.45.1, but you have opentelemetry-exporter-otlp 1.40.0.
+vllm 0.34.0 has requirement opentelemetry-sdk>=1.45.1, but you have opentelemetry-sdk 1.40.0.
+opentelemetry-exporter-otlp-common 0.66b2 has requirement opentelemetry-sdk~=1.45.2, but you have opentelemetry-sdk 1.40.0.
+torch 2.14.0 has requirement nvidia-nccl-cu13==2.30.7; platform_system == "Linux", but you have nvidia-nccl-cu13 2.31.2.
+#
+# 6. Expected from the owner's choice to keep transformers 5.26.0 (the laptop's version) on this image. The job never
+#    imports vllm. Same CI run, after our install.
+vllm 0.34.0 has requirement transformers<5.23.0,>=5.16.1, but you have transformers 5.26.0.

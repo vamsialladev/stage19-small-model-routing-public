@@ -1,0 +1,6 @@
+# Test and check tools. CI installs requirements.txt, requirements-api.txt and this file.
+-r requirements.txt
+pytest~=9.2.0
+pytest-cov~=7.1.0
+ruff~=0.17.6
+pip-audit~=2.10.1

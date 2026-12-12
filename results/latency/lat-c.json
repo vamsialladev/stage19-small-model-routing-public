@@ -1,0 +1,37 @@
+{
+  "arm": "C",
+  "run": "lat-c",
+  "backend": "transformers",
+  "emails": 100,
+  "warmup": 5,
+  "threads": 4,
+  "conditions": "provisional (shared laptop), 2026-12-12",
+  "conditions_corrected": "recorded as 'machine is free (owner), 2026-12-12' by a hard-coded label; the owner had not said that for this run and another session shared the laptop (verification-log row 42)",
+  "repeats": [
+    {
+      "n": 100,
+      "p50": 1499.5692999946186,
+      "p95": 1696.9269999972312,
+      "mean": 1509.485708000284
+    },
+    {
+      "n": 100,
+      "p50": 1688.714700008859,
+      "p95": 1995.0856999930693,
+      "mean": 1669.403483998758
+    },
+    {
+      "n": 100,
+      "p50": 1453.2578000071226,
+      "p95": 1837.778300003265,
+      "mean": 1498.8955100002931
+    }
+  ],
+  "all": {
+    "n": 300,
+    "p50": 1519.0022000024328,
+    "p95": 1906.8384999991395,
+    "mean": 1559.2615673331118
+  },
+  "answers_changed_between_repeats": 0
+}

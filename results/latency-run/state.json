@@ -1,0 +1,17 @@
+{
+  "lat-c-free": {
+    "status": "done",
+    "seconds": 630.1,
+    "finished": "2026-12-12T22:48:42Z"
+  },
+  "lat-q4-free": {
+    "status": "done",
+    "seconds": 110.6,
+    "finished": "2026-12-12T22:50:33Z"
+  },
+  "lat-q8-free": {
+    "status": "done",
+    "seconds": 168.8,
+    "finished": "2026-12-12T22:53:22Z"
+  }
+}

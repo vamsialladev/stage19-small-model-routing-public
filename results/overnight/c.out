@@ -1,0 +1,4 @@
+
+=== 2026-12-12T03:57:52Z scripts/run_arm.py --arm C --split validation --run val --adapter adapters/c --threads 4
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  14%|#3        | 42/311 [00:00<00:00, 411.57it/s]Loading weights:  27%|##7       | 84/311 [00:00<00:00, 263.19it/s]Loading weights:  37%|###6      | 114/311 [00:00<00:00, 257.92it/s]Loading weights:  46%|####5     | 142/311 [00:00<00:00, 244.52it/s]Loading weights:  54%|#####4    | 168/311 [00:00<00:00, 234.05it/s]Loading weights:  62%|######1   | 192/311 [00:00<00:00, 230.41it/s]Loading weights:  69%|######9   | 216/311 [00:00<00:00, 222.34it/s]Loading weights:  77%|#######6  | 239/311 [00:01<00:00, 221.17it/s]Loading weights:  84%|########4 | 262/311 [00:01<00:00, 205.61it/s]Loading weights:  92%|#########2| 287/311 [00:01<00:00, 202.04it/s]Loading weights: 100%|##########| 311/311 [00:01<00:00, 232.82it/s]
+C-validation (val): joint 500/500, invalid 0, cost $0.0000

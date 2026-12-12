@@ -1,0 +1,448 @@
+# Every figure the Stage 19 Results Explorer (explorer/streamlit_app.py) shows, with its source. Stored results only:
+# the scored reports in results/final/, the stored answers in results/runs/, the latency records and the ledgers.
+#
+# A figure needs a numbered `row` of docs/verification-log.md and a `quote` that appears word for word in that row
+# (emphasis and code marks removed). It reads one value from a stored `file` (`field` is a dotted key; `select` picks
+# the entry with that id from a list file; "sum:key" adds a key over every entry). The value shown must match the
+# stored value as rounded on screen, and every number in the label, value and note must be in the quote or the stored
+# value. A PASS, FAIL or NOT MEASURED must be the report's own result (`mark_field`). A figure read from a latency
+# record still marked provisional must say PROVISIONAL. s19.explorer.problems() and snapshot_problems() check all of
+# this in the tests. No held-out email text or ID is here: only aggregate scores.
+#
+# Simulated client engagement for a fictional hotel group; synthetic data.
+
+version = 1
+
+# ---------------------------------------------------------------- headline: the overfitting answer (row 44)
+
+[[figure]]
+id = "fit-bank-a"
+group = "headline"
+section = "The fine-tuned small model overfit"
+label = "C on familiar phrasing (held-out, phrase bank A)"
+value = "100.0%"
+verdict = "REPORTED"
+row = 44
+quote = "C: validation 100%, held-out bank A 100% (300/300), held-out bank B 80.0% (240/300), transfer 46.6%."
+file = "results/final/heldout-report.json"
+field = "overfitting.0.heldout_bank_A.rate"
+note = "Bank A is the phrasing C was trained on (300/300 right). Validation, also bank A, was 100% too."
+
+[[figure]]
+id = "fit-bank-b"
+group = "headline"
+section = "The fine-tuned small model overfit"
+label = "C on new phrasing (held-out, phrase bank B)"
+value = "80.0%"
+verdict = "REPORTED"
+row = 44
+quote = "C: validation 100%, held-out bank A 100% (300/300), held-out bank B 80.0% (240/300), transfer 46.6%."
+file = "results/final/heldout-report.json"
+field = "overfitting.0.heldout_bank_B.rate"
+note = "Same intents and urgencies, phrasing C never saw: 240/300 right."
+
+[[figure]]
+id = "fit-transfer"
+group = "headline"
+section = "The fine-tuned small model overfit"
+label = "C on real-style email (Stage 2 transfer set)"
+value = "46.6%"
+verdict = "REPORTED"
+row = 44
+quote = "Transfer (58, Stage 2 style): C 46.6%, D 44.8%, B5 10.3%, B0 13.8%"
+file = "results/final/transfer-report.json"
+field = "arms.C.0.joint_accuracy.rate"
+note = "The 58 hand-labelled emails from Stage 2, written in a different style from the generator's."
+
+[[figure]]
+id = "decision"
+group = "headline"
+section = "What the decision rule says"
+label = "Recommendation (pre-registered decision rule)"
+value = "API-only for non-personal emails (M1 FAIL); the small model for the personal-data lane (M3 and M5 PASS)."
+verdict = "REPORTED"
+row = 44
+quote = "Decision rule: API-only for non-personal emails, the small model for the personal-data lane."
+file = "results/final/heldout-report.json"
+field = "recommendation"
+note = "But the personal-data lane is not ready: on real-style email its mark M3 fails (see the transfer marks)."
+
+[[figure]]
+id = "safety-miss"
+group = "headline"
+section = "A confident safety miss"
+label = "Confidence of the small model on a safety email it got wrong"
+value = "0.9997"
+verdict = "REPORTED"
+row = 44
+quote = "transfer-X04 (\"Staff member in my room\", gold safety / urgent) went to D as complaint / normal at confidence 0.9997, and the keyword rule did not fire; no threshold would have escalated it."
+file = "results/runs/transfer-q4/D-transfer.jsonl"
+select = "transfer-X04"
+field = "confidence"
+note = "Transfer email \"Staff member in my room\": a safety emergency, labelled urgent. The model said complaint, normal. A confidence threshold cannot catch a model that is sure and wrong."
+
+# ---------------------------------------------------------------- marks on held-out (row 44, M7 row 46)
+
+[[figure]]
+id = "m1"
+group = "marks"
+section = "Every registered mark, held-out set"
+label = "M1: the cascade matches API-only (cascade joint accuracy)"
+value = "88.2%"
+verdict = "FAIL"
+row = 44
+quote = "M1 FAIL on two of six lines: joint 3.5 points below API-only (limit 2.0) and cost (base $1.33 vs $0.17 per 1,000; estimate)"
+file = "results/final/heldout-report.json"
+field = "cascade.headline.joint_accuracy.rate"
+mark_field = "marks.M1.result"
+note = "Joint 3.5 points below API-only (limit 2.0), and the cost estimate is $1.33 vs $0.17 per 1,000. The urgent, safety and personal-data lines pass."
+
+[[figure]]
+id = "m2"
+group = "marks"
+section = "Every registered mark, held-out set"
+label = "M2: fine-tuning beats prompting (C minus the better prompted arm, points)"
+value = "+59.5"
+verdict = "PASS"
+row = 44
+quote = "M2 PASS (C − B5 +59.5 points, CI 55.3–63.3)"
+file = "results/final/heldout-report.json"
+field = "marks.M2.diff_points"
+mark_field = "marks.M2.result"
+note = "Interval 55.3 to 63.3 points."
+
+[[figure]]
+id = "m3"
+group = "marks"
+section = "Every registered mark, held-out set"
+label = "M3: the small model handles personal-data emails (joint accuracy)"
+value = "90.5%"
+verdict = "PASS"
+row = 44
+quote = "M3 PASS (personal-data emails 296/327, urgent 47/48)"
+file = "results/final/heldout-report.json"
+field = "marks.M3.joint.rate"
+mark_field = "marks.M3.result"
+note = "296/327 personal-data emails right; urgent 47/48."
+
+[[figure]]
+id = "m4"
+group = "marks"
+section = "Every registered mark, held-out set"
+label = "M4: quantizing keeps quality (D joint accuracy, C is 90.0%)"
+value = "88.8%"
+verdict = "FAIL"
+row = 44
+quote = "M4 FAIL (D 88.8% vs C 90.0%: 1.2 points, limit 1.0)"
+file = "results/final/heldout-report.json"
+field = "marks.M4.d_joint"
+mark_field = "marks.M4.result"
+note = "1.2 points below C; the limit is 1.0."
+
+[[figure]]
+id = "m5"
+group = "marks"
+section = "Every registered mark, held-out set"
+label = "M5: personal-data emails sent to the third-party API"
+value = "0"
+verdict = "PASS"
+row = 44
+quote = "M5 PASS (0 personal-data emails to the API, 0 detector misses on 327)"
+file = "results/final/heldout-report.json"
+field = "marks.M5.personal_data_emails_to_api"
+mark_field = "marks.M5.result"
+note = "0 detector misses on 327 emails with planted personal data."
+
+[[figure]]
+id = "m6"
+group = "marks"
+section = "Every registered mark, held-out set"
+label = "M6: the cascade is faster (cascade p95, ms; provisional)"
+value = "462 ms"
+verdict = "PASS"
+row = 44
+quote = "M6 PASS (p95 462 vs 778 ms, provisional)"
+file = "results/final/heldout-report.json"
+field = "marks.M6.cascade_p95_ms"
+mark_field = "marks.M6.result"
+note = "API-only p95 778 ms. Timed inside the held-out runs on a shared laptop; the held-out set is never run again, so it stays provisional."
+
+[[figure]]
+id = "m7"
+group = "marks"
+section = "Every registered mark, held-out set"
+label = "M7: batch is worth it (batch cost as a share of real time)"
+value = "0.500"
+verdict = "PASS"
+row = 46
+quote = "M7 PASS on all three lines. Cost per 1,000: batch $0.0846 vs real time $0.1691 (median run heldout-2): ratio 0.500, limit 0.60."
+file = "results/final/m7-report.json"
+field = "cost.ratio"
+mark_field = "result"
+note = "Measured as registered before the run: limit 0.60, every request back within a day, no urgent email in the batch workload."
+
+[[figure]]
+id = "t-m3"
+group = "marks"
+section = "Marks on the transfer set (real-style email, local arms only)"
+label = "M3 on real-style email (D joint accuracy, personal-data emails)"
+value = "41.7%"
+verdict = "FAIL"
+row = 44
+quote = "M3 FAIL (D 20/48 personal-data emails, urgent 1/2)"
+file = "results/final/transfer-report.json"
+field = "marks.M3.joint.rate"
+mark_field = "marks.M3.result"
+note = "20/48 right; urgent 1/2. The personal-data lane is not ready for email written this way."
+
+# ---------------------------------------------------------------- arms on held-out (row 44)
+
+[[figure]]
+id = "arm-a"
+group = "arms"
+section = "Joint accuracy by arm, held-out set (600 emails)"
+label = "A: Claude Haiku 5.5, prompted (median of three runs)"
+value = "91.7%"
+verdict = "REPORTED"
+row = 44
+quote = "A 91.2 / 91.7 / 91.7% (median run heldout-2, 550/600)"
+file = "results/final/heldout-report.json"
+field = "arms.A.1.joint_accuracy.rate"
+
+[[figure]]
+id = "arm-c"
+group = "arms"
+section = "Joint accuracy by arm, held-out set (600 emails)"
+label = "C: Qwen3-0.6B, LoRA fine-tuned"
+value = "90.0%"
+verdict = "REPORTED"
+row = 44
+quote = "C 90.0%"
+file = "results/final/heldout-report.json"
+field = "arms.C.0.joint_accuracy.rate"
+
+[[figure]]
+id = "arm-d"
+group = "arms"
+section = "Joint accuracy by arm, held-out set (600 emails)"
+label = "D: C quantized to 4-bit (Q4_K_M), on CPU"
+value = "88.8%"
+verdict = "REPORTED"
+row = 44
+quote = "D-Q4 88.8%"
+file = "results/final/heldout-report.json"
+field = "arms.D.0.joint_accuracy.rate"
+
+[[figure]]
+id = "arm-b5"
+group = "arms"
+section = "Joint accuracy by arm, held-out set (600 emails)"
+label = "B5: Qwen3-0.6B, prompted with five examples"
+value = "30.5%"
+verdict = "REPORTED"
+row = 44
+quote = "B5 30.5%"
+file = "results/final/heldout-report.json"
+field = "arms.B5.0.joint_accuracy.rate"
+
+[[figure]]
+id = "arm-b0"
+group = "arms"
+section = "Joint accuracy by arm, held-out set (600 emails)"
+label = "B0: Qwen3-0.6B, prompted, no examples"
+value = "14.3%"
+verdict = "REPORTED"
+row = 44
+quote = "B0 14.3%"
+file = "results/final/heldout-report.json"
+field = "arms.B0.0.joint_accuracy.rate"
+
+# ---------------------------------------------------------------- the cascade (row 44)
+
+[[figure]]
+id = "cascade-threshold"
+group = "cascade"
+section = "The cascade, as frozen on validation"
+label = "Confidence threshold chosen on validation"
+value = "0.0"
+verdict = "REPORTED"
+row = 44
+quote = "Cascade (D, threshold 0.0, local 96.8%, safety rule 3.2%, API 0%, person 0%)"
+file = "results/final/heldout-report.json"
+field = "cascade.threshold"
+note = "Threshold 0 means the small model is never overruled: on validation it was right almost every time, so the registered rule picked it. The safety rule still routes 3.2% of email."
+
+[[figure]]
+id = "cascade-joint"
+group = "cascade"
+section = "The cascade, as frozen on validation"
+label = "Cascade joint accuracy, held-out set"
+value = "88.2%"
+verdict = "REPORTED"
+row = 44
+quote = "joint 88.2% (529/600; CI 85.3–90.5)"
+file = "results/final/heldout-report.json"
+field = "cascade.headline.joint_accuracy.rate"
+note = "529/600; interval 85.3 to 90.5."
+
+[[figure]]
+id = "cascade-urgent"
+group = "cascade"
+section = "The cascade, as frozen on validation"
+label = "Urgent recall (cascade)"
+value = "95.4%"
+verdict = "REPORTED"
+row = 44
+quote = "urgent recall 95.4% (83/87; API-only 94.3%)"
+file = "results/final/heldout-report.json"
+field = "cascade.headline.urgent_recall.rate"
+note = "83/87 urgent emails found; API-only found 94.3%."
+
+[[figure]]
+id = "cascade-safety"
+group = "cascade"
+section = "The cascade, as frozen on validation"
+label = "Safety emails caught (cascade, held-out)"
+value = "27"
+verdict = "REPORTED"
+row = 44
+quote = "safety recall 27/27, 4 false safety alarms"
+file = "results/final/heldout-report.json"
+field = "cascade.headline.safety_recall.k"
+note = "27/27 on the held-out set, with 4 false alarms. On real-style email it missed the safety email shown at the top."
+
+# ---------------------------------------------------------------- batch (row 46)
+
+[[figure]]
+id = "batch-turnaround"
+group = "batch"
+section = "Batch vs real time (M7)"
+label = "Batch turnaround for 600 emails"
+value = "138 s"
+verdict = "REPORTED"
+row = 46
+quote = "Turnaround 138 s (API created/ended times), 600 of 600 succeeded, 0 errored, expired or cancelled."
+file = "results/final/m7-report.json"
+field = "turnaround.seconds"
+note = "600 of 600 succeeded. The registered limit is a day."
+
+[[figure]]
+id = "batch-deferred-urgent"
+group = "batch"
+section = "Batch vs real time (M7)"
+label = "Urgent emails among those the batch would hold back"
+value = "0"
+verdict = "REPORTED"
+row = 46
+quote = "101 deferred, 0 urgent and 3 normal in the gold labels (those 3 would wait up to a day)."
+file = "results/final/m7-report.json"
+field = "workload.really_urgent"
+note = "101 deferred; 3 of them were normal-urgency emails that would wait up to a day."
+
+[[figure]]
+id = "batch-spend"
+group = "batch"
+section = "Batch vs real time (M7)"
+label = "Batch run spend"
+value = "$0.0507"
+verdict = "REPORTED"
+row = 46
+quote = "Reservation $0.0638, released; spend $0.0507."
+file = "results/final/m7-report.json"
+field = "cost.batch_spent_usd"
+
+# ---------------------------------------------------------------- cost (rows 44, 46, 39)
+
+[[figure]]
+id = "cost-api"
+group = "cost"
+section = "Cost per 1,000 emails (estimate, base scenario)"
+label = "API-only"
+value = "$0.17"
+verdict = "REPORTED"
+row = 44
+quote = "cost (base $1.33 vs $0.17 per 1,000; estimate)"
+file = "results/final/heldout-report.json"
+field = "cost.by_scenario.base.api_only.per_1000"
+note = "Measured tokens times the listed Claude Haiku 5.5 price."
+
+[[figure]]
+id = "cost-cascade"
+group = "cost"
+section = "Cost per 1,000 emails (estimate, base scenario)"
+label = "Cascade (a CPU host for the small model, plus API calls)"
+value = "$1.33"
+verdict = "REPORTED"
+row = 44
+quote = "cost (base $1.33 vs $0.17 per 1,000; estimate)"
+file = "results/final/heldout-report.json"
+field = "cost.by_scenario.base.cascade.per_1000"
+note = "An estimate from stated assumptions: the host's monthly price spread over the base volume. At this volume the API is cheaper."
+
+[[figure]]
+id = "spend-api"
+group = "cost"
+section = "What the stage spent"
+label = "API, every run (cap $0.50)"
+value = "$0.4404"
+verdict = "REPORTED"
+row = 46
+quote = "Stage API total $0.4404 of $0.50."
+file = "results/api-ledger.jsonl"
+field = "sum:usd"
+
+[[figure]]
+id = "spend-gpu"
+group = "cost"
+section = "What the stage spent"
+label = "GPU, two fine-tuning sessions (estimate)"
+value = "$0.1838"
+verdict = "REPORTED"
+row = 39
+quote = "$0.1838 of $0.69 (estimates)"
+file = "results/gpu/ledger.jsonl"
+field = "sum:micros"
+scale = 0.000001
+note = "Listed price times create-to-delete time; the provider's bill is the final figure."
+
+# ---------------------------------------------------------------- latency (row 48), measured on a free machine
+# The earlier shared-laptop records (row 42: lat-c, lat-q4, lat-q8) stay in the log and in results/latency/.
+
+[[figure]]
+id = "lat-d"
+group = "latency"
+section = "Latency per classification on a CPU, measured on a free machine"
+label = "D (4-bit, llama.cpp), p95"
+value = "449 ms"
+verdict = "REPORTED"
+row = 48
+quote = "D-Q4 313 / 449 ms"
+file = "results/latency/lat-q4-free.json"
+field = "all.p95"
+note = "p50 313 ms. One email at a time; answers unchanged between repeats."
+
+[[figure]]
+id = "lat-q8"
+group = "latency"
+section = "Latency per classification on a CPU, measured on a free machine"
+label = "D-Q8, the larger quantization (llama.cpp), p95"
+value = "804 ms"
+verdict = "REPORTED"
+row = 48
+quote = "D-Q8 552 / 804 ms"
+file = "results/latency/lat-q8-free.json"
+field = "all.p95"
+note = "p50 552 ms. Not the scored arm: the small arm is the 4-bit model."
+
+[[figure]]
+id = "lat-c"
+group = "latency"
+section = "Latency per classification on a CPU, measured on a free machine"
+label = "C (full precision, transformers), p95"
+value = "2,052 ms"
+verdict = "REPORTED"
+row = 48
+quote = "C 1,625 / 2,052 ms"
+file = "results/latency/lat-c-free.json"
+field = "all.p95"
+note = "p50 1,625 ms. These runs were slower than the earlier shared-laptop ones; both are in the verification log."

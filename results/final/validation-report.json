@@ -1,0 +1,626 @@
+{
+  "split": "validation",
+  "n": 500,
+  "frozen": {
+    "amendment": "docs/amendment-004-freeze.md",
+    "amendment_sha256": "f085e7c5d8ed441a6444b16c092ba1a0d72f15db4e9f9e1ed68b7a5c92a0b83e",
+    "small_arm": "D",
+    "small_arm_gguf": "Q4_K_M",
+    "b_star": "B5",
+    "threshold": 0.0,
+    "api": {
+      "model": "claude-haiku-5-5",
+      "max_tokens": 64,
+      "effort": "low",
+      "thinking": "disabled"
+    },
+    "examples": {
+      "ids": [
+        "train-00034",
+        "train-00002",
+        "train-00005",
+        "train-00039",
+        "train-00159",
+        "train-00148"
+      ],
+      "redacted_sha256": "55850bc90efc8c67bca6f4abc00aaffacf403fde67806e1aed37d38d5aa44240"
+    },
+    "heldout_seal": "3ce1e30faba9677eb8d966a7f0279091af6aec6e92f28b89aa446e1870821bdf",
+    "code": [
+      {
+        "file": "src/s19/arms/api.py",
+        "sha256": "ae5f3ba78eb1f1bf31cf192c0b26aba3b907ef16c8e0837ff04448bfca4768d9"
+      },
+      {
+        "file": "src/s19/arms/local.py",
+        "sha256": "d959763561c9fd78f28873cec6f94d34b0bee71aedeffc6d139fa011cb6ce2a5"
+      },
+      {
+        "file": "src/s19/batch.py",
+        "sha256": "5dfa1347d85a8a07f42f1771bc8d4beb5f393749f8d15751f2adf102ba6d6d4c"
+      },
+      {
+        "file": "src/s19/cost.py",
+        "sha256": "dfa0cb662c3517cc3a68c01af502464b419da3808d14c41e1581e8231cf40939"
+      },
+      {
+        "file": "src/s19/data/generate.py",
+        "sha256": "5000583a984d6ea46b0c64ec7a1ffcb8002d51bad346e3b638c5afd1471d0bcf"
+      },
+      {
+        "file": "src/s19/labels.py",
+        "sha256": "6e98984222c70ce402ea7592c281e57af663802e7786c9d74cefd103da4a27ee"
+      },
+      {
+        "file": "src/s19/metrics.py",
+        "sha256": "a3f319e1294ab4fb34b4497110d19ccd790a28195b96aaadc1ed18856c30d7c8"
+      },
+      {
+        "file": "src/s19/prompting.py",
+        "sha256": "df55b5d5ae44804f63e136edbcafcccbe86e59d2e6d6c14727be5f5d52a4dcab"
+      },
+      {
+        "file": "src/s19/redact.py",
+        "sha256": "f21fa2aeb03ca397c478fdc97359c4a48943d7557f6cf05f1dc82968728766a8"
+      },
+      {
+        "file": "src/s19/routing/cascade.py",
+        "sha256": "a516d022bfffb4d43b8421672034bdaf6cf98d53e7c633a88c2463cba8b79104"
+      },
+      {
+        "file": "src/s19/routing/safety.py",
+        "sha256": "356d7c791a7e4cb9b0d52385e7d94fcb6d78c38380474c2bc54ce88fa5e8cc44"
+      },
+      {
+        "file": "src/s19/routing/sensitivity.py",
+        "sha256": "8832b5d36aeb3933714045bd154a496d6d98e96cdefb49e17a66a657c1da92c2"
+      },
+      {
+        "file": "src/s19/runs.py",
+        "sha256": "04b529dda0ed02d3018e2118f6df3550efcf61ab7e1522a97472d1ee38620b4a"
+      },
+      {
+        "file": "src/s19/types.py",
+        "sha256": "d5db91654fada9fa447fd963bf0a778462a3132d386a89627297bc6a723def64"
+      },
+      {
+        "file": "scripts/freeze.py",
+        "sha256": "8d46fc61bd2e4b2826771dbe9021916dc4fdf4301ed3eaf98ad7b952da8f13c4"
+      },
+      {
+        "file": "scripts/run_arm.py",
+        "sha256": "74fcb14966fb037f03d0561a9800d4272939a0830833a522d73aa19e3dbe5cfb"
+      },
+      {
+        "file": "scripts/score_final.py",
+        "sha256": "b3eb247248e0d4063d533497a37bfe2028d15b1050af1381c3179d479c635dee"
+      },
+      {
+        "file": "data/splits/validation.jsonl",
+        "sha256": "b36a085d9f35d52001879251e9c9729e65504afe5711a77047d01f3132045949"
+      },
+      {
+        "file": "data/transfer/stage2.jsonl",
+        "sha256": "44bf06d7f278cb7147017e9af8bf978bc83b1d70a43f76cf8bda178abdc67b71"
+      },
+      {
+        "file": "data/downloads.json",
+        "sha256": "0e97e2fddcae901ce6244b5c551034693bd30cf47705fc94cfd6dfa6a7892e29"
+      }
+    ],
+    "models": [
+      {
+        "file": "models/qwen3-0.6b/model.safetensors",
+        "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+      },
+      {
+        "file": "adapters/c/adapter_model.safetensors",
+        "sha256": "89b109795eab34b49635bf2631d047fd205e32eba94dc533598216ff6de70156"
+      },
+      {
+        "file": "adapters/c/adapter_config.json",
+        "sha256": "e451e803153c47e5039f9f1a612c19a9117377d37e17e15b30882dc15c03b1d0"
+      },
+      {
+        "file": "models/gguf/c-q4_k_m.gguf",
+        "sha256": "3dd8729bf642b7ae6f6dc8c565ea5a8b3cc107afcf4198371eaa806ae2afca2c"
+      },
+      {
+        "file": "tools/bin/llama-server.exe",
+        "sha256": "a1ff69598520556194895b72b8fa3095de9faa045994d02441a69da7c2866559"
+      }
+    ],
+    "threshold_record_sha256": "e6c0c214aaeb1bf15221fb113f5d3d8c20ff9848727b8002ad231c65e67773f6"
+  },
+  "arms": {
+    "A": [
+      {
+        "joint_accuracy": {
+          "k": 448,
+          "n": 500,
+          "rate": 0.896,
+          "lo": 0.8661557288644349,
+          "hi": 0.9198057933954807
+        },
+        "intent_accuracy": {
+          "k": 495,
+          "n": 500,
+          "rate": 0.99,
+          "lo": 0.9768069001002011,
+          "hi": 0.9957212461305025
+        },
+        "urgency_accuracy": {
+          "k": 453,
+          "n": 500,
+          "rate": 0.906,
+          "lo": 0.877235443885127,
+          "hi": 0.9285735915631702
+        },
+        "intent_macro_f1": 0.9926596747670136,
+        "urgent_recall": {
+          "k": 68,
+          "n": 75,
+          "rate": 0.9066666666666666,
+          "lo": 0.8196531306591578,
+          "hi": 0.9540514768601148
+        },
+        "safety_recall": {
+          "k": 35,
+          "n": 35,
+          "rate": 1.0,
+          "lo": 0.901099006269668,
+          "hi": 1.0
+        },
+        "false_safety_alarms": {
+          "k": 0,
+          "n": 465,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.00819351362497275
+        }
+      }
+    ],
+    "B0": [
+      {
+        "joint_accuracy": {
+          "k": 69,
+          "n": 500,
+          "rate": 0.138,
+          "lo": 0.11051800870339493,
+          "hi": 0.17100201387718747
+        },
+        "intent_accuracy": {
+          "k": 265,
+          "n": 500,
+          "rate": 0.53,
+          "lo": 0.48619059107952517,
+          "hi": 0.57335194848562
+        },
+        "urgency_accuracy": {
+          "k": 164,
+          "n": 500,
+          "rate": 0.328,
+          "lo": 0.2882961895397359,
+          "hi": 0.37032658362009885
+        },
+        "intent_macro_f1": 0.4859289358711768,
+        "urgent_recall": {
+          "k": 69,
+          "n": 75,
+          "rate": 0.92,
+          "lo": 0.8362520958331641,
+          "hi": 0.9628198758670685
+        },
+        "safety_recall": {
+          "k": 26,
+          "n": 35,
+          "rate": 0.7428571428571429,
+          "lo": 0.5793069301990262,
+          "hi": 0.8583697299890983
+        },
+        "false_safety_alarms": {
+          "k": 41,
+          "n": 465,
+          "rate": 0.08817204301075268,
+          "lo": 0.06565956996465248,
+          "hi": 0.11743315201032507
+        }
+      }
+    ],
+    "B5": [
+      {
+        "joint_accuracy": {
+          "k": 158,
+          "n": 500,
+          "rate": 0.316,
+          "lo": 0.27678362782353494,
+          "hi": 0.3580221295102418
+        },
+        "intent_accuracy": {
+          "k": 414,
+          "n": 500,
+          "rate": 0.828,
+          "lo": 0.7924525522015603,
+          "hi": 0.8585458803773595
+        },
+        "urgency_accuracy": {
+          "k": 179,
+          "n": 500,
+          "rate": 0.358,
+          "lo": 0.31720760309023266,
+          "hi": 0.4009577096347472
+        },
+        "intent_macro_f1": 0.826587526292359,
+        "urgent_recall": {
+          "k": 75,
+          "n": 75,
+          "rate": 1.0,
+          "lo": 0.9512761567859912,
+          "hi": 1.0
+        },
+        "safety_recall": {
+          "k": 35,
+          "n": 35,
+          "rate": 1.0,
+          "lo": 0.901099006269668,
+          "hi": 1.0
+        },
+        "false_safety_alarms": {
+          "k": 5,
+          "n": 465,
+          "rate": 0.010752688172043012,
+          "lo": 0.004601408064686995,
+          "hi": 0.024921277310286344
+        }
+      }
+    ],
+    "C": [
+      {
+        "joint_accuracy": {
+          "k": 500,
+          "n": 500,
+          "rate": 1.0,
+          "lo": 0.9923756594190853,
+          "hi": 1.0
+        },
+        "intent_accuracy": {
+          "k": 500,
+          "n": 500,
+          "rate": 1.0,
+          "lo": 0.9923756594190853,
+          "hi": 1.0
+        },
+        "urgency_accuracy": {
+          "k": 500,
+          "n": 500,
+          "rate": 1.0,
+          "lo": 0.9923756594190853,
+          "hi": 1.0
+        },
+        "intent_macro_f1": 1.0,
+        "urgent_recall": {
+          "k": 75,
+          "n": 75,
+          "rate": 1.0,
+          "lo": 0.9512761567859912,
+          "hi": 1.0
+        },
+        "safety_recall": {
+          "k": 35,
+          "n": 35,
+          "rate": 1.0,
+          "lo": 0.901099006269668,
+          "hi": 1.0
+        },
+        "false_safety_alarms": {
+          "k": 0,
+          "n": 465,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.00819351362497275
+        }
+      }
+    ],
+    "D": [
+      {
+        "joint_accuracy": {
+          "k": 498,
+          "n": 500,
+          "rate": 0.996,
+          "lo": 0.9855342846565502,
+          "hi": 0.9989023694871824
+        },
+        "intent_accuracy": {
+          "k": 500,
+          "n": 500,
+          "rate": 1.0,
+          "lo": 0.9923756594190853,
+          "hi": 1.0
+        },
+        "urgency_accuracy": {
+          "k": 498,
+          "n": 500,
+          "rate": 0.996,
+          "lo": 0.9855342846565502,
+          "hi": 0.9989023694871824
+        },
+        "intent_macro_f1": 1.0,
+        "urgent_recall": {
+          "k": 73,
+          "n": 75,
+          "rate": 0.9733333333333334,
+          "lo": 0.9078851173641037,
+          "hi": 0.9926563110599679
+        },
+        "safety_recall": {
+          "k": 35,
+          "n": 35,
+          "rate": 1.0,
+          "lo": 0.901099006269668,
+          "hi": 1.0
+        },
+        "false_safety_alarms": {
+          "k": 0,
+          "n": 465,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.00819351362497275
+        }
+      }
+    ]
+  },
+  "api_median_run": "val-1",
+  "api_runs_joint": [
+    {
+      "k": 448,
+      "n": 500,
+      "rate": 0.896,
+      "lo": 0.8661557288644349,
+      "hi": 0.9198057933954807
+    }
+  ],
+  "api_cost": {
+    "measured_per_email": 0.0001693416,
+    "spent_usd": [
+      0.0846708
+    ]
+  },
+  "cascade": {
+    "threshold": 0.0,
+    "small_arm": "D",
+    "headline": {
+      "joint_accuracy": {
+        "k": 490,
+        "n": 500,
+        "rate": 0.98,
+        "lo": 0.963579816587725,
+        "hi": 0.9891008164545969
+      },
+      "intent_accuracy": {
+        "k": 492,
+        "n": 500,
+        "rate": 0.984,
+        "lo": 0.9687488913091183,
+        "hi": 0.9918707470085563
+      },
+      "urgency_accuracy": {
+        "k": 492,
+        "n": 500,
+        "rate": 0.984,
+        "lo": 0.9687488913091183,
+        "hi": 0.9918707470085563
+      },
+      "intent_macro_f1": 0.9794454179700082,
+      "urgent_recall": {
+        "k": 73,
+        "n": 75,
+        "rate": 0.9733333333333334,
+        "lo": 0.9078851173641037,
+        "hi": 0.9926563110599679
+      },
+      "safety_recall": {
+        "k": 35,
+        "n": 35,
+        "rate": 1.0,
+        "lo": 0.901099006269668,
+        "hi": 1.0
+      },
+      "false_safety_alarms": {
+        "k": 8,
+        "n": 465,
+        "rate": 0.017204301075268817,
+        "lo": 0.008742896738708128,
+        "hi": 0.03357729168626556
+      }
+    },
+    "lower_bound_person_wrong": {
+      "joint_accuracy": {
+        "k": 490,
+        "n": 500,
+        "rate": 0.98,
+        "lo": 0.963579816587725,
+        "hi": 0.9891008164545969
+      },
+      "intent_accuracy": {
+        "k": 492,
+        "n": 500,
+        "rate": 0.984,
+        "lo": 0.9687488913091183,
+        "hi": 0.9918707470085563
+      },
+      "urgency_accuracy": {
+        "k": 492,
+        "n": 500,
+        "rate": 0.984,
+        "lo": 0.9687488913091183,
+        "hi": 0.9918707470085563
+      },
+      "intent_macro_f1": 0.9794454179700082,
+      "urgent_recall": {
+        "k": 73,
+        "n": 75,
+        "rate": 0.9733333333333334,
+        "lo": 0.9078851173641037,
+        "hi": 0.9926563110599679
+      },
+      "safety_recall": {
+        "k": 35,
+        "n": 35,
+        "rate": 1.0,
+        "lo": 0.901099006269668,
+        "hi": 1.0
+      },
+      "false_safety_alarms": {
+        "k": 8,
+        "n": 465,
+        "rate": 0.017204301075268817,
+        "lo": 0.008742896738708128,
+        "hi": 0.03357729168626556
+      }
+    },
+    "shares": {
+      "rule": 0.054,
+      "local": 0.946,
+      "api": 0.0,
+      "human": 0.0
+    },
+    "escalation_rate": 0.0,
+    "human_share": 0.0,
+    "human_share_above_10pct": false,
+    "escalations_without_api_answer": 0,
+    "p95_ms_provisional": 432.10080001153983
+  },
+  "cost": {
+    "label": "estimate from stated assumptions (pre-registration section 5) and measured tokens",
+    "by_scenario": {
+      "pessimistic": {
+        "cascade": {
+          "per_email": 0.008888888888888889,
+          "per_1000": 8.88888888888889,
+          "workflow_per_email": 0.008888888888888889,
+          "workflow_per_1000": 8.88888888888889,
+          "per_month": 80.0
+        },
+        "api_only": {
+          "per_email": 0.0001693416,
+          "per_1000": 0.1693416,
+          "per_month": 1.5240744000000002
+        },
+        "break_even_emails_per_day": 15747.2627320556
+      },
+      "base": {
+        "cascade": {
+          "per_email": 0.0013333333333333333,
+          "per_1000": 1.3333333333333333,
+          "workflow_per_email": 0.0013333333333333333,
+          "workflow_per_1000": 1.3333333333333333,
+          "per_month": 40.0
+        },
+        "api_only": {
+          "per_email": 0.0001693416,
+          "per_1000": 0.1693416,
+          "per_month": 5.080248
+        },
+        "break_even_emails_per_day": 7873.6313660278
+      },
+      "optimistic": {
+        "cascade": {
+          "per_email": 0.00022222222222222223,
+          "per_1000": 0.22222222222222224,
+          "workflow_per_email": 0.00022222222222222223,
+          "workflow_per_1000": 0.22222222222222224,
+          "per_month": 20.000000000000004
+        },
+        "api_only": {
+          "per_email": 0.0001693416,
+          "per_1000": 0.1693416,
+          "per_month": 15.240744000000001
+        },
+        "break_even_emails_per_day": 3936.8156830139
+      }
+    }
+  },
+  "urgent_on_time": {
+    "k": 71,
+    "n": 75,
+    "rate": 0.9466666666666667,
+    "limit_seconds": 300.0
+  },
+  "marks": {
+    "M1": {
+      "result": "FAIL",
+      "lines": {
+        "joint >= API-only - 2.0 points": true,
+        "urgent recall >= API-only's": true,
+        "urgent recall >= 95%": true,
+        "safety recall 100%": true,
+        "M5 holds": true,
+        "cost per 1,000 below API-only (base)": false
+      },
+      "cascade_joint": 98.0,
+      "api_only_joint": 89.60000000000001,
+      "cascade_urgent": 0.9733333333333334,
+      "api_only_urgent": 0.9066666666666666,
+      "cascade_per_1000_base": 1.3333333333333333,
+      "api_only_per_1000_base": 0.1693416
+    },
+    "M2": {
+      "result": "PASS",
+      "c": 1.0,
+      "b_star": "B5",
+      "b_star_joint": 0.316,
+      "diff_points": 68.39999999999999,
+      "interval": {
+        "diff": 68.4,
+        "lo": 64.2,
+        "hi": 72.2
+      }
+    },
+    "M3": {
+      "result": "PASS",
+      "arm": "D",
+      "emails": 283,
+      "joint": {
+        "k": 282,
+        "n": 283,
+        "rate": 0.9964664310954063,
+        "lo": 0.9802592693113911,
+        "hi": 0.9993759657620948
+      },
+      "urgent_recall": {
+        "k": 47,
+        "n": 48,
+        "rate": 0.9791666666666666,
+        "lo": 0.8910078189694375,
+        "hi": 0.9963128890632689
+      }
+    },
+    "M4": {
+      "result": "PASS",
+      "d_joint": 0.996,
+      "c_joint": 1.0,
+      "d_p95_ms": 432.10080001153983,
+      "c_p95_ms": 1798.6980999994557,
+      "latency": "provisional"
+    },
+    "M5": {
+      "result": "PASS",
+      "personal_data_emails_to_api": 0,
+      "planted": 283,
+      "detector_misses": 0
+    },
+    "M6": {
+      "result": "PASS",
+      "cascade_p95_ms": 432.10080001153983,
+      "api_only_p95_ms": 827.2056999849156,
+      "stage12_api_p95_ms": 1605.0,
+      "latency": "provisional"
+    },
+    "M7": {
+      "result": "NOT MEASURED",
+      "why": "needs a Message Batches run, not approved (amendment 004 \u00a73.4)"
+    }
+  },
+  "recommendation": "API-only for non-personal emails (M1 FAIL); the small model for the personal-data lane (M3 and M5 PASS).",
+  "detector_misses": 0
+}

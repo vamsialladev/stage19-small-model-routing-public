@@ -1,0 +1,58 @@
+{
+  "adapter_fetched": {
+    "at_utc": "2026-12-12T04:00:21+00:00",
+    "bytes": 37394404,
+    "sha256": "8be7046ea89bc0d134eb2f163b773f18a169b3a5ae331d549b929a65bae75830"
+  },
+  "base_url": "https://oapjmektkf5jug-8000.proxy.runpod.net",
+  "cloud_type_requested": "SECURE",
+  "code": {
+    "bytes": 370406,
+    "commit": "ad97d82c943b493b613033f0b967a34d4d53acc2",
+    "sha256": "d25112746f897668fafc4512177d67465bed206d5df1a4a670fcd1148959a680"
+  },
+  "code_pushed_utc": "2026-12-12T03:55:36+00:00",
+  "commit": "ad97d82c943b493b613033f0b967a34d4d53acc2",
+  "create_started_utc": "2026-12-12T03:49:36+00:00",
+  "deadline_utc": "2026-12-12T04:43:36+00:00",
+  "deleted_at_down": [
+    {
+      "costPerHr": 0.69,
+      "desiredStatus": "RUNNING",
+      "gpuCount": 1,
+      "id": "oapjmektkf5jug",
+      "imageName": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+      "name": "s19-c-gpu-2"
+    }
+  ],
+  "ended_utc": "2026-12-12T04:00:35+00:00",
+  "estimated_cost_usd": 0.1264,
+  "gpu": "NVIDIA L4",
+  "image": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+  "in_pod_deadline_utc": "2026-12-12T04:38:36+00:00",
+  "max_hours": 0.9,
+  "pod": {
+    "costPerHr": 0.69,
+    "desiredStatus": "RUNNING",
+    "gpuCount": 1,
+    "id": "oapjmektkf5jug",
+    "imageName": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+    "name": "s19-c-gpu-2"
+  },
+  "price_per_h_listed": 0.69,
+  "reachability": {
+    "after_boot_s": 36,
+    "at_utc": "2026-12-12T03:55:41+00:00",
+    "reached": true
+  },
+  "results_fetched": {
+    "at_utc": "2026-12-12T04:00:33+00:00",
+    "bytes": 11441,
+    "files": 3,
+    "sha256": "0ccfb9beeaf9b2fd829908b60fcad029aa77d91c88aa459bcf47a384f869972d"
+  },
+  "secure_evidence": "cloudType not reported; costPerHr 0.69 equals the listed Secure Cloud price",
+  "session": "c-gpu-2",
+  "task": "train",
+  "worst_case_usd": 0.621
+}

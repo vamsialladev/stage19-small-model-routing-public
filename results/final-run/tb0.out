@@ -1,0 +1,4 @@
+
+=== 2026-12-12T18:58:39Z scripts/run_arm.py --arm B0 --split transfer --run transfer --threads 4
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  14%|#3        | 42/311 [00:00<00:00, 418.39it/s]Loading weights:  27%|##7       | 84/311 [00:00<00:00, 299.80it/s]Loading weights:  37%|###7      | 116/311 [00:00<00:00, 280.93it/s]Loading weights:  47%|####6     | 146/311 [00:00<00:00, 268.77it/s]Loading weights:  56%|#####5    | 174/311 [00:00<00:00, 259.45it/s]Loading weights:  65%|######4   | 202/311 [00:00<00:00, 264.63it/s]Loading weights:  74%|#######3  | 229/311 [00:00<00:00, 242.21it/s]Loading weights:  82%|########1 | 254/311 [00:01<00:00, 208.68it/s]Loading weights:  89%|########8 | 276/311 [00:01<00:00, 199.63it/s]Loading weights:  96%|#########5| 298/311 [00:01<00:00, 197.96it/s]Loading weights: 100%|##########| 311/311 [00:01<00:00, 240.62it/s]
+B0-transfer (transfer): joint 8/58, invalid 0, cost $0.0000

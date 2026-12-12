@@ -1,0 +1,31 @@
+#!/bin/sh
+# Pre-push secret scan: gitleaks over the full local history, from the same pinned image as CI.
+# Enable once per clone:  git config core.hooksPath hooks
+# Fails closed: no Docker, no push (CI would still scan, but a pushed secret is already out).
+# Pattern from Stage 14 (hooks/pre-push), itself from video-kit.
+
+IMAGE=ghcr.io/gitleaks/gitleaks:v8.30.1
+top=$(git rev-parse --show-toplevel) || exit 1
+
+if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
+  echo "pre-push: Docker isn't running, or $IMAGE isn't on this machine. Start Docker Desktop and push again." >&2
+  echo "pre-push: to fetch the image once: docker pull $IMAGE" >&2
+  exit 1
+fi
+
+# MSYS_NO_PATHCONV keeps Git for Windows from rewriting /repo; show-toplevel is already C:/... there.
+out=$(MSYS_NO_PATHCONV=1 docker run --rm -v "$top:/repo" "$IMAGE" git /repo --redact --verbose --no-banner --no-color 2>&1)
+code=$?
+n=$(printf '%s\n' "$out" | grep -oE '[0-9]+ commits scanned' | grep -oE '^[0-9]+')
+if [ -z "$n" ] || [ "$n" -lt 1 ]; then
+  printf '%s\n' "$out" >&2
+  echo "pre-push: BLOCKED. gitleaks scanned 0 commits, so nothing was checked." >&2
+  exit 1
+fi
+if [ "$code" -ne 0 ]; then
+  printf '%s\n' "$out" >&2
+  echo "pre-push: BLOCKED. gitleaks found a possible secret (value redacted above). Remove it from history first." >&2
+  exit 1
+fi
+echo "pre-push: gitleaks scanned $n commit(s), no leaks."
+exit 0

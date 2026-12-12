@@ -1,0 +1,18 @@
+# Only what the Results Explorer image needs; never secrets, models, the sealed set or the private held-out store.
+.env
+.env.*
+!.env.example
+.git
+.venv
+**/__pycache__
+.pytest_cache
+.ruff_cache
+.coverage
+adapters/
+models/
+tools/
+sealed/
+results/runs/heldout/
+results/runs/heldout-*/
+results/local-tests/
+STATUS.md

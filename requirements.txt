@@ -1,0 +1,2 @@
+# Light core: data generation, scoring, routing, cost model. Standard library only today; kept as the file
+# Streamlit Cloud or a light container would install. Pinned with ~= (patch updates only).

@@ -1,0 +1,6 @@
+
+=== 2026-12-12T19:10:13Z scripts/score_final.py
+heldout: M1 FAIL, M2 PASS, M3 PASS, M4 FAIL, M5 PASS, M6 PASS, M7 NOT MEASURED
+  API-only for non-personal emails (M1 FAIL); the small model for the personal-data lane (M3 and M5 PASS).
+transfer: M1 NOT MEASURED, M2 PASS, M3 FAIL, M4 FAIL, M5 PASS, M6 NOT MEASURED, M7 NOT MEASURED
+  No recommendation on this split (M1 not measured).

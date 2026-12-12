@@ -1,0 +1,52 @@
+{
+  "adapter_fetched": {
+    "at_utc": "2026-12-11T10:10:13+00:00",
+    "bytes": 37394368,
+    "sha256": "d8b0e65a27765cb484e5f9c1e093aedbd3eaa3fe5a832662e09df5c5d5f4a38a"
+  },
+  "base_url": "https://mr0m037u6rko3h-8000.proxy.runpod.net",
+  "cloud_type_requested": "SECURE",
+  "code": {
+    "bytes": 365478,
+    "commit": "e54b48cc5cb2c6eb4e79d0a2263c4cc3d8083772",
+    "sha256": "8be80fd77d473d2bd97e5d68897a46d6652d8c17d45c0eb4a50be5fc56f8cb77"
+  },
+  "code_pushed_utc": "2026-12-11T10:05:54+00:00",
+  "commit": "e54b48cc5cb2c6eb4e79d0a2263c4cc3d8083772",
+  "create_started_utc": "2026-12-11T10:05:25+00:00",
+  "deadline_utc": "2026-12-11T11:05:25+00:00",
+  "deleted_at_down": [
+    {
+      "costPerHr": 0.69,
+      "desiredStatus": "RUNNING",
+      "gpuCount": 1,
+      "id": "mr0m037u6rko3h",
+      "imageName": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+      "name": "s19-c-gpu-1"
+    }
+  ],
+  "ended_utc": "2026-12-11T10:10:24+00:00",
+  "estimated_cost_usd": 0.0574,
+  "gpu": "NVIDIA L4",
+  "image": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+  "in_pod_deadline_utc": "2026-12-11T11:00:25+00:00",
+  "max_hours": 1.0,
+  "pod": {
+    "costPerHr": 0.69,
+    "desiredStatus": "RUNNING",
+    "gpuCount": 1,
+    "id": "mr0m037u6rko3h",
+    "imageName": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+    "name": "s19-c-gpu-1"
+  },
+  "price_per_h_listed": 0.69,
+  "reachability": {
+    "after_boot_s": 36,
+    "at_utc": "2026-12-11T10:06:09+00:00",
+    "reached": true
+  },
+  "secure_evidence": "cloudType not reported; costPerHr 0.69 equals the listed Secure Cloud price",
+  "session": "c-gpu-1",
+  "task": "train",
+  "worst_case_usd": 0.69
+}

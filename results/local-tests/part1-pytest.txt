@@ -1,0 +1,13 @@
+........                                                                 [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+scripts\__init__.py         0      0      0      0   100%
+scripts\check_pins.py      46      3     24      3    91%   60, 62, 68
+src\s19\__init__.py         1      1      0      0     0%   6
+-------------------------------------------------------------------
+TOTAL                      47      4     24      3    90%
+Required test coverage of 85.0% reached. Total coverage: 90.14%
+8 passed in 2.32s

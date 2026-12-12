@@ -1,0 +1,62 @@
+# Secrets: never committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Sealed held-out set and held-out phrase bank B: only their SHA-256 is committed (data/sealed.sha256).
+# CI fails if anything under sealed/ is ever tracked.
+sealed/
+# The private store vamsialladev/stage19-heldout is cloned here: B0, B5 and C held-out answers (owner 2026-12-12).
+# Only their SHA-256 values are committed (results/answers.sha256).
+results/runs/heldout/
+
+# Model weights, adapters, quantized files: never committed
+*.safetensors
+*.gguf
+*.bin
+*.pt
+models/
+adapters/
+
+# Pinned tools downloaded locally (llama.cpp, wheels): checked by hash (data/downloads.json), never committed
+tools/bin/
+tools/dl/
+tools/wheels/
+tools/llama.cpp-b13006/
+
+# Full API answers with email text stay local (committed results hold labels, tokens and hashes)
+results/raw/
+# GPU session folders (pod logs, the code archive, fetched results): local; the session records, ledger, adapter
+# SHA-256 and teardown proofs next to them are committed
+results/gpu/*/
+
+# Private brand files (portfolio rule)
+brand-content/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Local run output
+results/tmp/
+*.log
+pytest-output.txt
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,14 @@
+........................................................................ [ 21%]
+........................................................................ [ 42%]
+.......ss.................sssss......................................... [ 63%]
+........................................................................ [ 84%]
+....................................................                     [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_pod_parts.py:171: runs in CI (ubuntu)
+SKIPPED [1] tests\test_pod_parts.py:189: bash -n runs in CI (ubuntu)
+SKIPPED [1] tests\test_pod_rehearsal.py:151: real-process rehearsal: runs in CI (ubuntu)
+SKIPPED [1] tests\test_pod_rehearsal.py:174: real-process rehearsal: runs in CI (ubuntu)
+SKIPPED [1] tests\test_pod_rehearsal.py:190: real-process rehearsal: runs in CI (ubuntu)
+SKIPPED [1] tests\test_pod_rehearsal.py:203: real-process rehearsal: runs in CI (ubuntu)
+SKIPPED [1] tests\test_pod_rehearsal.py:217: real-process rehearsal: runs in CI (ubuntu)
+333 passed, 7 skipped in 190.74s (0:03:10)

@@ -1,0 +1,14 @@
+{
+  "c-gpu-1": {
+    "bytes": 37394368,
+    "commit": "e54b48cc5cb2c6eb4e79d0a2263c4cc3d8083772",
+    "name": "c.tgz",
+    "sha256": "d8b0e65a27765cb484e5f9c1e093aedbd3eaa3fe5a832662e09df5c5d5f4a38a"
+  },
+  "c-gpu-2": {
+    "bytes": 37394404,
+    "commit": "ad97d82c943b493b613033f0b967a34d4d53acc2",
+    "name": "c.tgz",
+    "sha256": "8be7046ea89bc0d134eb2f163b773f18a169b3a5ae331d549b929a65bae75830"
+  }
+}

@@ -1,0 +1,99 @@
+# Lint, pins, tests with a coverage gate, dependency audit, secret scan, link check.
+# Simulated engagement, fictional hotel group, synthetic data. Tests never touch the network (tests/conftest.py).
+# Kept to three short jobs: private-repo Actions minutes are shared with other stages.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash -eo pipefail {0}
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Nothing sealed is tracked
+        run: test -z "$(git ls-files sealed)"
+      - name: Up-to-date pip and setuptools (the runner's own setuptools 78.1.0 fails pip-audit)
+        run: pip install --upgrade pip "setuptools>=78.1.1"
+      - run: pip install -r requirements-dev.txt -r requirements-api.txt
+      - name: Local-model extras, CPU build of torch
+        run: pip install --index-url https://download.pytorch.org/whl/cpu "torch~=2.15.0" && pip install -r requirements-local.txt
+      - run: ruff check .
+      - run: ruff format --check .
+      - name: Pre-registration and amendments unchanged
+        run: python scripts/check_pins.py
+      - name: Frozen settings unchanged (amendment 004; code and data hashes, the models are not in CI)
+        run: python scripts/freeze.py --check --code-only
+        env:
+          PYTHONPATH: src:.
+      - name: pytest with coverage (full output kept as an artifact)
+        run: python -m pytest --cov --cov-report=term-missing 2>&1 | tee pytest-output.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: pytest-output
+          path: pytest-output.txt
+      - name: pip-audit of the installed environment (every requirements file above, torch from the CPU index)
+        run: pip-audit
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: gitleaks over the full history (pinned image, values redacted)
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact --no-banner
+
+  explorer-image:
+    name: Explorer image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the Results Explorer image
+        run: docker build -t s19-explorer .
+      - name: The image holds no held-out answers, sealed data or secrets
+        run: |
+          docker run --rm --entrypoint sh s19-explorer -c \
+            'test ! -e /app/sealed && test ! -e /app/.env && ! ls -d /app/results/runs/heldout* 2>/dev/null'
+      - name: The app starts and answers its health check
+        run: |
+          docker run -d --name s19-explorer -p 18519:8501 s19-explorer
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:18519/_stcore/health && break; sleep 2; done
+          curl -fsS http://127.0.0.1:18519/_stcore/health
+          docker logs s19-explorer 2>&1 | tail -20
+          ! docker logs s19-explorer 2>&1 | grep -E "Traceback|Error"
+
+  links:
+    name: Links
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: lychee, offline (every relative link in the Markdown must resolve)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress --exclude-path sealed --exclude-path .venv "./**/*.md"
+          fail: true

@@ -1,0 +1,67 @@
+{
+  "freeze-check": {
+    "status": "done",
+    "seconds": 15.1,
+    "finished": "2026-12-12T17:02:04Z"
+  },
+  "ha1": {
+    "status": "done",
+    "seconds": 360.0,
+    "finished": "2026-12-12T17:08:04Z"
+  },
+  "ha2": {
+    "status": "done",
+    "seconds": 375.0,
+    "finished": "2026-12-12T17:14:19Z"
+  },
+  "ha3": {
+    "status": "done",
+    "seconds": 405.0,
+    "finished": "2026-12-12T17:21:04Z"
+  },
+  "hb0": {
+    "status": "done",
+    "seconds": 3510.2,
+    "finished": "2026-12-12T18:19:34Z"
+  },
+  "hb5": {
+    "status": "done",
+    "seconds": 1110.1,
+    "finished": "2026-12-12T18:38:04Z"
+  },
+  "hc": {
+    "status": "done",
+    "seconds": 1005.1,
+    "finished": "2026-12-12T18:54:49Z"
+  },
+  "hd": {
+    "status": "done",
+    "seconds": 229.5,
+    "finished": "2026-12-12T18:58:39Z"
+  },
+  "tb0": {
+    "status": "done",
+    "seconds": 375.0,
+    "finished": "2026-12-12T19:04:54Z"
+  },
+  "tb5": {
+    "status": "done",
+    "seconds": 150.0,
+    "finished": "2026-12-12T19:07:24Z"
+  },
+  "tc": {
+    "status": "done",
+    "seconds": 135.0,
+    "finished": "2026-12-12T19:09:39Z"
+  },
+  "td": {
+    "status": "done",
+    "seconds": 33.7,
+    "finished": "2026-12-12T19:10:13Z"
+  },
+  "score": {
+    "status": "done",
+    "seconds": 15.0,
+    "finished": "2026-12-12T19:10:28Z"
+  }
+}

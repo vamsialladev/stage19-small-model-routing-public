@@ -1,0 +1,27 @@
+........................................................................ [ 97%]
+..                                                                       [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                             Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------------
+scripts\__init__.py                  0      0      0      0   100%
+scripts\build_data.py               60      1     14      1    97%   124
+scripts\build_transfer.py           38     16     18      4    54%   93->92, 98-101, 109-128, 132-137, 141
+scripts\check_pins.py               46      3     24      3    91%   60, 62, 68
+src\s19\__init__.py                  1      0      0      0   100%
+src\s19\batch.py                    32      0     12      0   100%
+src\s19\cost.py                     53      0      6      0   100%
+src\s19\data\__init__.py             0      0      0      0   100%
+src\s19\data\generate.py           224      0     94      0   100%
+src\s19\labels.py                    8      0      0      0   100%
+src\s19\metrics.py                  88      0     24      0   100%
+src\s19\routing\__init__.py          0      0      0      0   100%
+src\s19\routing\cascade.py          63      0     22      0   100%
+src\s19\routing\safety.py           13      0      4      0   100%
+src\s19\routing\sensitivity.py      50      1     14      2    95%   59, 60->48
+src\s19\types.py                    28      0      0      0   100%
+----------------------------------------------------------------------------
+TOTAL                              704     21    232     10    96%
+Required test coverage of 85.0% reached. Total coverage: 96.05%
+74 passed in 1.64s
