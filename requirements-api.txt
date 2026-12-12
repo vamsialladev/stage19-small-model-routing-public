@@ -1,2 +1,2 @@
 # The API arm (Claude Haiku 5.5, real time and Message Batches). Same pin as Stage 15's live runs.
-anthropic~=2.17.0
+anthropic~=2.19.0
