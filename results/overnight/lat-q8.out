@@ -1,0 +1,3 @@
+
+=== 2026-12-12T04:44:39Z scripts/bench_latency.py --arm D --run lat-q8 --threads 4 --conditions machine is free (owner), 2026-12-12
+lat-q8: p50 485 ms, p95 687 ms over 300 classifications

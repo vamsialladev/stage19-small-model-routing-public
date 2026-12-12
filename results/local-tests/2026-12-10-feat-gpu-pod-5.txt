@@ -1,0 +1,66 @@
+........................................................................ [ 24%]
+.............................................ss.................sssss... [ 49%]
+........................................................................ [ 73%]
+........................................................................ [ 98%]
+.....                                                                    [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                             Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------------
+scripts\__init__.py                  0      0      0      0   100%
+scripts\bench_latency.py            54      0      6      0   100%
+scripts\build_data.py               60      1     14      1    97%   124
+scripts\build_transfer.py           38     16     18      4    54%   93->92, 98-101, 109-128, 132-137, 141
+scripts\check_pins.py               46      3     24      3    91%   60, 62, 68
+scripts\extract_llama.py            47      0     20      1    99%   38->29
+scripts\get_runpodctl.py            41     13     10      2    67%   35, 47-58, 62
+scripts\key_status.py               11      0      0      0   100%
+scripts\make_gguf.py                45      0      8      0   100%
+scripts\make_tiny_model.py          30     30      2      0     0%   11-53
+scripts\overnight.py               166      4     32      0    98%   195-197, 204
+scripts\pip_check_gate.py           40      4      6      1    89%   47-49, 66
+scripts\pod.py                     504     21    124      9    95%   109-115, 134-137, 174, 286->285, 604->598, 634-635, 645-646, 651->650, 656, 687-692, 728, 731-733, 741
+scripts\pod_job.py                 130     13     28      3    87%   63, 115-124, 133, 188
+scripts\run_arm.py                  77      0     22      0   100%
+scripts\train_c.py                  28      0      2      0   100%
+scripts\verify_downloads.py         47      1     18      1    97%   41
+src\s19\__init__.py                  1      0      0      0   100%
+src\s19\arms\__init__.py             0      0      0      0   100%
+src\s19\arms\api.py                120      0     24      0   100%
+src\s19\arms\local.py              112      0     20      1    99%   111->114
+src\s19\batch.py                    32      0     12      0   100%
+src\s19\cost.py                     53      0      6      0   100%
+src\s19\data\__init__.py             0      0      0      0   100%
+src\s19\data\generate.py           224      0     94      0   100%
+src\s19\env.py                      38      0     14      0   100%
+src\s19\labels.py                    8      0      0      0   100%
+src\s19\machine.py                  43      0      6      0   100%
+src\s19\metrics.py                  88      0     24      0   100%
+src\s19\pod\__init__.py              0      0      0      0   100%
+src\s19\pod\http.py                 19      0      0      0   100%
+src\s19\pod\job.py                  50      0     18      1    99%   305->304
+src\s19\pod\ledger.py               52      1     12      1    97%   65
+src\s19\pod\preflight.py            43      1     14      1    96%   46
+src\s19\pod\runpod.py              122      5     40      2    94%   76->75, 156-158, 194-195
+src\s19\prompting.py                40      0     12      0   100%
+src\s19\redact.py                   53      0     12      0   100%
+src\s19\routing\__init__.py          0      0      0      0   100%
+src\s19\routing\cascade.py          63      0     22      0   100%
+src\s19\routing\safety.py           13      0      4      0   100%
+src\s19\routing\sensitivity.py      50      1     14      1    97%   59
+src\s19\runs.py                     73      0     22      0   100%
+src\s19\train.py                    88      0     12      0   100%
+src\s19\types.py                    28      0      0      0   100%
+----------------------------------------------------------------------------
+TOTAL                             2777    114    716     32    95%
+Required test coverage of 85.0% reached. Total coverage: 95.30%
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_pod_parts.py:171: runs in CI (ubuntu)
+SKIPPED [1] tests\test_pod_parts.py:189: bash -n runs in CI (ubuntu)
+SKIPPED [1] tests\test_pod_rehearsal.py:151: real-process rehearsal: runs in CI (ubuntu)
+SKIPPED [1] tests\test_pod_rehearsal.py:174: real-process rehearsal: runs in CI (ubuntu)
+SKIPPED [1] tests\test_pod_rehearsal.py:190: real-process rehearsal: runs in CI (ubuntu)
+SKIPPED [1] tests\test_pod_rehearsal.py:203: real-process rehearsal: runs in CI (ubuntu)
+SKIPPED [1] tests\test_pod_rehearsal.py:217: real-process rehearsal: runs in CI (ubuntu)
+286 passed, 7 skipped in 250.07s (0:04:10)

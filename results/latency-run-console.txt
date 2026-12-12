@@ -1,0 +1,56 @@
+5-latency-free: one email at a time: 100 emails x 3 repeats after 5 warm-up, for C, D-Q4, D-Q8 (re-run on a free machine)
+    lat-c-free: scripts/bench_latency.py --arm C --run lat-c-free --threads 4 --conditions machine is free (owner), 2026-12-12 --adapter adapters/c
+    lat-q4-free: scripts/bench_latency.py --arm D --run lat-q4-free --threads 4 --conditions machine is free (owner), 2026-12-12  [llama-server: models/gguf/c-q4_k_m.gguf]
+    lat-q8-free: scripts/bench_latency.py --arm D --run lat-q8-free --threads 4 --conditions machine is free (owner), 2026-12-12  [llama-server: models/gguf/c-q8_0.gguf]
+measuring CPU for 30 s ...
+OK         11,343  models/qwen3-0.6b/LICENSE: ok
+OK            726  models/qwen3-0.6b/config.json: ok
+OK            239  models/qwen3-0.6b/generation_config.json: ok
+OK      1,671,853  models/qwen3-0.6b/merges.txt: ok
+OK  1,503,300,328  models/qwen3-0.6b/model.safetensors: ok
+OK     11,422,654  models/qwen3-0.6b/tokenizer.json: ok
+OK          9,732  models/qwen3-0.6b/tokenizer_config.json: ok
+OK      2,776,833  models/qwen3-0.6b/vocab.json: ok
+OK     25,610,817  tools/dl/llama-bin/llama-b13006-bin-win-cpu-x64.zip: ok
+OK     42,982,755  tools/dl/llama-src/llama.cpp-b13006.zip: recorded (no published digest)
+OK    126,738,207  tools/wheels/torch-2.15.0-cp312-cp312-win_amd64.whl: ok
+OK        389,390  tools/wheels/pypi/accelerate-1.16.0-py3-none-any.whl: ok
+OK          5,286  tools/wheels/pypi/annotated_doc-0.0.7-py3-none-any.whl: ok
+OK        126,163  tools/wheels/pypi/click-8.5.1-py3-none-any.whl: ok
+OK        221,738  tools/wheels/pypi/fsspec-2026.9.0-py3-none-any.whl: ok
+OK      4,147,924  tools/wheels/pypi/hf_xet-1.8.2-cp38-abi3-win_amd64.whl: ok
+OK        867,114  tools/wheels/pypi/huggingface_hub-2.6.0-py3-none-any.whl: ok
+OK        134,899  tools/wheels/pypi/jinja2-3.1.6-py3-none-any.whl: ok
+OK      2,672,474  tools/wheels/pypi/kernels-0.19.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl: ok
+OK      2,605,090  tools/wheels/pypi/kernels-0.19.1-cp310-abi3-win_amd64.whl: ok
+OK         14,303  tools/wheels/pypi/markupsafe-3.0.4-cp312-cp312-win_amd64.whl: ok
+OK        536,198  tools/wheels/pypi/mpmath-1.3.0-py3-none-any.whl: ok
+OK      2,142,205  tools/wheels/pypi/networkx-3.7-py3-none-any.whl: ok
+OK     12,580,189  tools/wheels/pypi/numpy-2.5.5-cp312-cp312-win_amd64.whl: ok
+OK        886,740  tools/wheels/pypi/peft-0.22.0-py3-none-any.whl: ok
+OK        137,737  tools/wheels/pypi/psutil-7.2.2-cp37-abi3-win_amd64.whl: ok
+OK        154,452  tools/wheels/pypi/pyyaml-6.0.4-cp312-cp312-win_amd64.whl: ok
+OK        284,352  tools/wheels/pypi/regex-2026.12.6-cp312-cp312-win_amd64.whl: ok
+OK        355,540  tools/wheels/pypi/safetensors-0.8.0-cp310-abi3-win_amd64.whl: ok
+OK        876,263  tools/wheels/pypi/setuptools-84.2.1-py3-none-any.whl: ok
+OK          9,755  tools/wheels/pypi/shellingham-1.5.4-py2.py3-none-any.whl: ok
+OK      6,299,353  tools/wheels/pypi/sympy-1.14.0-py3-none-any.whl: ok
+OK      2,872,101  tools/wheels/pypi/tokenizers-0.23.3-cp310-abi3-win_amd64.whl: ok
+OK         55,467  tools/wheels/pypi/tomlkit-0.15.3-py3-none-any.whl: ok
+OK         80,199  tools/wheels/pypi/tqdm-4.70.1-py3-none-any.whl: ok
+OK     13,964,094  tools/wheels/pypi/transformers-5.26.0-py3-none-any.whl: ok
+OK        121,082  tools/wheels/pypi/typer-0.29.3-py3-none-any.whl: ok
+preflight: mains True, battery 83%, CPU 15%, 49 GB free
+2026-12-12T22:38:12Z preflight OK: CPU 15% over 30 s, mains power, 49 GB free
+2026-12-12T22:38:12Z keep-awake requested
+2026-12-12T22:38:12Z run start
+2026-12-12T22:38:12Z step 5-latency-free: one email at a time: 100 emails x 3 repeats after 5 warm-up, for C, D-Q4, D-Q8 (re-run on a free machine)
+2026-12-12T22:38:12Z   lat-c-free: start
+2026-12-12T22:48:42Z   lat-c-free: done in 10.5 min
+2026-12-12T22:48:42Z   lat-q4-free: start
+2026-12-12T22:50:33Z   lat-q4-free: done in 1.8 min
+2026-12-12T22:50:33Z   lat-q8-free: start
+2026-12-12T22:53:22Z   lat-q8-free: done in 2.8 min
+2026-12-12T22:53:22Z step 5-latency-free: done
+2026-12-12T22:53:22Z run complete: every step done
+2026-12-12T22:53:22Z keep-awake released

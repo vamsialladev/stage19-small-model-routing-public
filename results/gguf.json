@@ -1,0 +1,14 @@
+{
+  "c-f16.gguf": {
+    "bytes": 1198182240,
+    "sha256": "86fdcb5762913178ae446173056f06fca78e2a4d055f813e86b615e41a8d8ef3"
+  },
+  "c-q4_k_m.gguf": {
+    "bytes": 396704608,
+    "sha256": "3dd8729bf642b7ae6f6dc8c565ea5a8b3cc107afcf4198371eaa806ae2afca2c"
+  },
+  "c-q8_0.gguf": {
+    "bytes": 639446880,
+    "sha256": "7460bd64068c6215e8bf09eb37a3782b7854d916b40776be0448a85c2bd25c0e"
+  }
+}

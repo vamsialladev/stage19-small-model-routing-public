@@ -1,0 +1,3 @@
+
+=== 2026-12-12T18:54:54Z scripts/run_arm.py --arm D --split heldout --run heldout-q4 --heldout-once
+D-heldout (heldout-q4): joint 533/600, invalid 0, cost $0.0000

@@ -1,0 +1,10 @@
+{
+  "emails": 20,
+  "same_emails_in_order": true,
+  "answers_differ": [],
+  "max_confidence_difference": 3.8080881133994993e-06,
+  "tolerance": 0.0001,
+  "mean_ms_full": 10990.133614989463,
+  "mean_ms_cache": 1868.9129700011108,
+  "ok": true
+}

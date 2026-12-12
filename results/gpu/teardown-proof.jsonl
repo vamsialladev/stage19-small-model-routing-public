@@ -1,0 +1,5 @@
+{"at_utc": "2026-12-11T10:10:24+00:00", "clean": true, "network_volumes": 0, "pods": []}
+{"at_utc": "2026-12-11T10:10:25+00:00", "clean": true, "network_volumes": 0, "pods": []}
+{"at_utc": "2026-12-12T04:00:36+00:00", "clean": false, "network_volumes": 0, "pods": [{"costPerHr": 0.69, "desiredStatus": "RUNNING", "gpuCount": 1, "id": "lor50sl5b6psq5", "imageName": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1", "name": "s15-m5"}]}
+{"at_utc": "2026-12-12T04:00:38+00:00", "clean": false, "network_volumes": 0, "pods": [{"costPerHr": 0.69, "desiredStatus": "RUNNING", "gpuCount": 1, "id": "lor50sl5b6psq5", "imageName": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1", "name": "s15-m5"}]}
+{"at_utc": "2026-12-12T20:50:57+00:00", "clean": true, "network_volumes": 0, "pods": []}

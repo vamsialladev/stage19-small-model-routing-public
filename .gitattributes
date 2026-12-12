@@ -1,0 +1,5 @@
+# LF everywhere, so pinned SHA-256 hashes of committed files are the same on Windows and in CI.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.mp4 binary

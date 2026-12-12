@@ -1,0 +1,75 @@
+{
+  "arm": "A",
+  "split": "validation",
+  "run": "smoke",
+  "limit": 3,
+  "joint_accuracy": {
+    "k": 3,
+    "n": 3,
+    "rate": 1.0,
+    "lo": 0.43850296436068037,
+    "hi": 1.0
+  },
+  "intent_accuracy": {
+    "k": 3,
+    "n": 3,
+    "rate": 1.0,
+    "lo": 0.43850296436068037,
+    "hi": 1.0
+  },
+  "urgency_accuracy": {
+    "k": 3,
+    "n": 3,
+    "rate": 1.0,
+    "lo": 0.43850296436068037,
+    "hi": 1.0
+  },
+  "intent_macro_f1": 1.0,
+  "urgent_recall": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "lo": 0.0,
+    "hi": 1.0
+  },
+  "safety_recall": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "lo": 0.0,
+    "hi": 1.0
+  },
+  "false_safety_alarms": {
+    "k": 0,
+    "n": 3,
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.5614970356393196
+  },
+  "n": 3,
+  "missing": 0,
+  "invalid": 0,
+  "latency_ms": {
+    "p50": 961.2555999774486,
+    "p95": 1944.6885000215843,
+    "n": 3
+  },
+  "tokens": {
+    "input": 4768,
+    "output": 68
+  },
+  "cost_usd": 0.0005108000000000001,
+  "redaction": {
+    "emails": 3,
+    "redacted_emails": 2,
+    "spans_by_type": {
+      "name": 2,
+      "phone": 1
+    },
+    "detector_misses": 0,
+    "detector_misses_by_type": {},
+    "detector_misses_by_extent": {},
+    "missed_ids": []
+  },
+  "spent_usd_total": 0.000511
+}

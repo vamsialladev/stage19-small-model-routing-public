@@ -1,0 +1,3 @@
+
+=== 2026-12-12T04:29:31Z scripts/run_arm.py --arm D --split validation --run val-q8
+D-validation (val-q8): joint 500/500, invalid 0, cost $0.0000

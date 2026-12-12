@@ -1,0 +1,2 @@
+{"at": "2026-12-11T10:10:24+00:00", "kind": "gpu", "micros": 57400, "note": "NVIDIA L4 0.69/h", "step": "c-gpu-1"}
+{"at": "2026-12-12T04:00:35+00:00", "kind": "gpu", "micros": 126400, "note": "NVIDIA L4 0.69/h", "step": "c-gpu-2"}

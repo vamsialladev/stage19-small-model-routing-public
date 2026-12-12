@@ -1,0 +1,52 @@
+{
+  "session": "c-gpu-1",
+  "archive": {
+    "name": "c.tgz",
+    "sha256": "d8b0e65a27765cb484e5f9c1e093aedbd3eaa3fe5a832662e09df5c5d5f4a38a",
+    "bytes": 37394368
+  },
+  "trained_at_commit": "e54b48cc5cb2c6eb4e79d0a2263c4cc3d8083772",
+  "base_model": "models/qwen3-0.6b",
+  "adapter_dir": "adapters/c",
+  "adapter_files": [
+    {
+      "file": "README.md",
+      "sha256": "5e6a40d17a959901ddf49121af0f975af65e416ab8281ece8ea705e878c26419"
+    },
+    {
+      "file": "adapter_config.json",
+      "sha256": "e451e803153c47e5039f9f1a612c19a9117377d37e17e15b30882dc15c03b1d0"
+    },
+    {
+      "file": "adapter_model.safetensors",
+      "sha256": "89b109795eab34b49635bf2631d047fd205e32eba94dc533598216ff6de70156"
+    }
+  ],
+  "merged_dir": "models/c-merged",
+  "merged_files": [
+    {
+      "file": "chat_template.jinja",
+      "sha256": "51fa65c79bb57f058dc7ef8734884bd325fe9d45bb03a61bfef59785d3bc2da9"
+    },
+    {
+      "file": "config.json",
+      "sha256": "108f55b144771b6236941c0fc1c00d22ff3f2dea7abf99992be2adffe537e243"
+    },
+    {
+      "file": "generation_config.json",
+      "sha256": "37c42599a2332e3d8f5768c28bce4f4bdbfbab6cf1506a343bcccf409aa2f60e"
+    },
+    {
+      "file": "model.safetensors",
+      "sha256": "120a622388a1e620092cf632d7aa15bd5c7c7961e22c79c37c0e88b4ee7e227e"
+    },
+    {
+      "file": "tokenizer.json",
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+    },
+    {
+      "file": "tokenizer_config.json",
+      "sha256": "1f18fb516a5b9ec1286b09ef8df6cbe736ad8298c77d99953d85f182572b273e"
+    }
+  ]
+}

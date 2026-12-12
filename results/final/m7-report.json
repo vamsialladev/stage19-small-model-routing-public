@@ -1,0 +1,58 @@
+{
+  "amendment": "docs/amendment-005-batch.md",
+  "n": 600,
+  "result": "PASS",
+  "lines": {
+    "batch cost per 1,000 <= 60% of real time": true,
+    "every request returned within 24 hours": true,
+    "the workload holds no urgent email": true
+  },
+  "cost": {
+    "label": "measured from tokens on the same 600 emails",
+    "realtime_run": "heldout-2",
+    "realtime_per_1000_usd": 0.16914983333333336,
+    "batch_per_1000_usd": 0.08457283333333333,
+    "batch_spent_usd": 0.0507437,
+    "ratio": 0.49998768350348155
+  },
+  "turnaround": {
+    "seconds": 138.42915,
+    "counts": {
+      "canceled": 0,
+      "errored": 0,
+      "expired": 0,
+      "processing": 0,
+      "succeeded": 600
+    },
+    "created_at": "2026-12-12T20:42:52.099908+00:00"
+  },
+  "workload": {
+    "routing": "API-only for non-personal emails (cascade at threshold 1.01), local pass D",
+    "api_routed": 257,
+    "deferred": 101,
+    "really_urgent": 0,
+    "really_normal": 3,
+    "frozen_cascade_workload": 0
+  },
+  "accuracy": {
+    "batch": {
+      "k": 550,
+      "n": 600,
+      "rate": 0.9166666666666666,
+      "lo": 0.8918125901828275,
+      "hi": 0.9362193255559867
+    },
+    "realtime": {
+      "k": 550,
+      "n": 600,
+      "rate": 0.9166666666666666,
+      "lo": 0.8918125901828275,
+      "hi": 0.9362193255559867
+    },
+    "same_label_as_realtime": {
+      "same": 594,
+      "n": 600,
+      "rate": 0.99
+    }
+  }
+}

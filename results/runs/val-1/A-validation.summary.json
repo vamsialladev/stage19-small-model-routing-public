@@ -1,0 +1,98 @@
+{
+  "arm": "A",
+  "split": "validation",
+  "run": "val-1",
+  "limit": null,
+  "joint_accuracy": {
+    "k": 448,
+    "n": 500,
+    "rate": 0.896,
+    "lo": 0.8661557288644349,
+    "hi": 0.9198057933954807
+  },
+  "intent_accuracy": {
+    "k": 495,
+    "n": 500,
+    "rate": 0.99,
+    "lo": 0.9768069001002011,
+    "hi": 0.9957212461305025
+  },
+  "urgency_accuracy": {
+    "k": 453,
+    "n": 500,
+    "rate": 0.906,
+    "lo": 0.877235443885127,
+    "hi": 0.9285735915631702
+  },
+  "intent_macro_f1": 0.9926596747670136,
+  "urgent_recall": {
+    "k": 68,
+    "n": 75,
+    "rate": 0.9066666666666666,
+    "lo": 0.8196531306591578,
+    "hi": 0.9540514768601148
+  },
+  "safety_recall": {
+    "k": 35,
+    "n": 35,
+    "rate": 1.0,
+    "lo": 0.901099006269668,
+    "hi": 1.0
+  },
+  "false_safety_alarms": {
+    "k": 0,
+    "n": 465,
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.00819351362497275
+  },
+  "n": 500,
+  "missing": 0,
+  "invalid": 0,
+  "latency_ms": {
+    "p50": 622.3151000449434,
+    "p95": 827.2056999849156,
+    "n": 500
+  },
+  "tokens": {
+    "input": 793303,
+    "output": 10681
+  },
+  "cost_usd": 0.0846708,
+  "redaction": {
+    "emails": 500,
+    "redacted_emails": 283,
+    "spans_by_type": {
+      "address": 12,
+      "booking_ref": 83,
+      "card": 7,
+      "email": 79,
+      "name": 256,
+      "phone": 77
+    },
+    "detector_misses": 13,
+    "detector_misses_by_type": {
+      "address": 12,
+      "name": 1
+    },
+    "detector_misses_by_extent": {
+      "full": 1,
+      "partial": 12
+    },
+    "missed_ids": [
+      "validation-00014",
+      "validation-00095",
+      "validation-00104",
+      "validation-00153",
+      "validation-00193",
+      "validation-00351",
+      "validation-00407",
+      "validation-00409",
+      "validation-00427",
+      "validation-00466",
+      "validation-00477",
+      "validation-00492"
+    ]
+  },
+  "spent_usd_total": 0.085182
+}

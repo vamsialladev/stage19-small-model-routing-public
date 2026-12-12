@@ -1,0 +1,8 @@
+# Heavy extras: the local small model (prompting, LoRA training, merging). CPU build of torch.
+# Same pins as Stage 15 (requirements-train.txt). Pinned with ~=.
+torch~=2.15.0
+transformers~=5.26.0
+peft~=0.22.0
+accelerate~=1.16.0
+safetensors~=0.8.0
+tokenizers~=0.23.3

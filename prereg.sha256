@@ -1,0 +1,8 @@
+# Pinned files: SHA-256 of the bytes with CRLF turned into LF. Checked by scripts/check_pins.py in CI.
+# Never edit a pinned file; add an amendment and its line here instead.
+517a7c37858da3edbb80efb76a4ab6553c5b3560963dc4ad5d91ebc5ff9ad811  docs/preregistration.md
+eac2dda87ebd47dea1d4861f95a44c1025bfe1a3c9dcf9da892f60abe3d4042e  docs/amendment-001-transfer-set.md
+d4533105ab4e31bb77e3f43411177c9e99ee1fbe4ad8737d2cedfb7d4ad3d619  docs/amendment-002-cascade-accounting.md
+2455aa1dc91b01506111490ed66214a4ed185ea6f096467db4bbb83691c8f169  docs/amendment-003-redaction.md
+f085e7c5d8ed441a6444b16c092ba1a0d72f15db4e9f9e1ed68b7a5c92a0b83e  docs/amendment-004-freeze.md
+9f268757920ae2eabd07b9524eb9ce69288087eb128fc51ac09e2aa2957ff8fe  docs/amendment-005-batch.md

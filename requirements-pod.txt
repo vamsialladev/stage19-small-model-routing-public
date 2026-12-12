@@ -1,0 +1,14 @@
+# Installed on the GPU pod on top of the pinned image (Stage 15's vllm/vllm-openai v0.34.0 by digest: torch
+# 2.14.0+cu130, transformers 5.22.2), by the pod's wrapper with `pip install --no-deps --require-hashes`, then
+# scripts/pip_check_gate.py: `pip check` may show only the conflicts pinned in data/pod-pip-check-baseline.txt
+# (s19.pod.job). Owner approval item 2, 2026-12-10 (docs/gpu-plan.md): the same versions the laptop runs, each with
+# the SHA-256 recorded in data/downloads.json (tests/test_pod_parts.py checks they agree).
+# kernels + tomlkit: owner approval 2026-12-10 (second message). The first image check found that transformers
+# 5.26.0 refuses to load any model without kernels 0.19.x, and the image has neither. kernels is the Linux cp312
+# wheel (the laptop runs the same version as its Windows wheel).
+# torch stays the image's 2.14 (recorded in the pod's info.txt). Checked in CI's "Pod image" job before any pod.
+transformers==5.26.0 --hash=sha256:2d004b7a9b721d2ce91cacdedc938215cdf5627a1cb4bf86a0e9c3d314a62dd1
+peft==0.22.0 --hash=sha256:397f09710e3e1b6ad730211468839aa271732b51a50e99d4f44f2a6e8d9a9f0b
+accelerate==1.16.0 --hash=sha256:180885b6d7b05a19dc2dd6f722c5ce930f615e81e9e5f79d3ca910ddb9e6859e
+kernels==0.19.1 --hash=sha256:e17104ea57199cac5fa61623c2dbc0a643a902e3c0acdefc574c332a57e0266c
+tomlkit==0.15.3 --hash=sha256:a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1

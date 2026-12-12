@@ -1,0 +1,37 @@
+{
+  "arm": "D",
+  "run": "lat-q4",
+  "backend": "llama.cpp",
+  "emails": 100,
+  "warmup": 5,
+  "threads": 4,
+  "conditions": "provisional (shared laptop), 2026-12-12",
+  "conditions_corrected": "recorded as 'machine is free (owner), 2026-12-12' by a hard-coded label; the owner had not said that for this run and another session shared the laptop (verification-log row 42)",
+  "repeats": [
+    {
+      "n": 100,
+      "p50": 298.2499999925494,
+      "p95": 394.86179999948945,
+      "mean": 303.61246899934486
+    },
+    {
+      "n": 100,
+      "p50": 280.16500000376254,
+      "p95": 402.43450000707526,
+      "mean": 258.20183100018767
+    },
+    {
+      "n": 100,
+      "p50": 257.29859998682514,
+      "p95": 379.81159999617375,
+      "mean": 233.7103519999073
+    }
+  ],
+  "all": {
+    "n": 300,
+    "p50": 280.9371000039391,
+    "p95": 392.69490000151563,
+    "mean": 265.1748839998133
+  },
+  "answers_changed_between_repeats": 0
+}

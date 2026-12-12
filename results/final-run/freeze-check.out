@@ -1,0 +1,3 @@
+
+=== 2026-12-12T17:01:49Z scripts/freeze.py --check
+frozen: every hash matches results/frozen.json

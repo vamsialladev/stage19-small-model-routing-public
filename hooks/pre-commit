@@ -1,0 +1,29 @@
+#!/bin/sh
+# Pre-commit secret scan of the staged changes, values redacted. A finding (or no Docker) stops the commit.
+# Enable once per clone:  git config core.hooksPath hooks
+# Also refuses to commit anything under sealed/ (the held-out set and phrase bank B; only their hashes are committed).
+# Copied from Stage 15 (hooks/pre-commit).
+
+IMAGE=ghcr.io/gitleaks/gitleaks:v8.30.1
+top=$(git rev-parse --show-toplevel) || exit 1
+
+staged_sealed=$(git diff --cached --name-only | grep -E '(^|/)(sealed|heldout)/' || true)
+if [ -n "$staged_sealed" ]; then
+  echo "pre-commit: BLOCKED. Held-out files are staged:" >&2
+  printf '%s\n' "$staged_sealed" >&2
+  exit 1
+fi
+
+if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
+  echo "pre-commit: Docker isn't running, or $IMAGE isn't on this machine. Start Docker Desktop and commit again." >&2
+  exit 1
+fi
+
+MSYS_NO_PATHCONV=1 docker run --rm -v "$top:/repo" -w /repo "$IMAGE" \
+  git /repo --pre-commit --staged --redact --no-banner --no-color
+code=$?
+if [ "$code" -ne 0 ]; then
+  echo "pre-commit: BLOCKED. gitleaks found a possible secret in the staged changes (value redacted)." >&2
+  exit 1
+fi
+exit 0

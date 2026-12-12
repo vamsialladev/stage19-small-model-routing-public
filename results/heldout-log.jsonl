@@ -1,0 +1,8 @@
+{"ts": "2026-12-12T17:02:14+00:00", "arm": "A", "run": "heldout-1", "frozen_sha256": "9b3221b0029a16cbc81c2bf2abc0f33be09b1d39ed400734f04d07866428db09"}
+{"ts": "2026-12-12T17:08:14+00:00", "arm": "A", "run": "heldout-2", "frozen_sha256": "9b3221b0029a16cbc81c2bf2abc0f33be09b1d39ed400734f04d07866428db09"}
+{"ts": "2026-12-12T17:14:29+00:00", "arm": "A", "run": "heldout-3", "frozen_sha256": "9b3221b0029a16cbc81c2bf2abc0f33be09b1d39ed400734f04d07866428db09"}
+{"ts": "2026-12-12T17:21:14+00:00", "arm": "B0", "run": "heldout", "frozen_sha256": "9b3221b0029a16cbc81c2bf2abc0f33be09b1d39ed400734f04d07866428db09"}
+{"ts": "2026-12-12T18:19:44+00:00", "arm": "B5", "run": "heldout", "frozen_sha256": "9b3221b0029a16cbc81c2bf2abc0f33be09b1d39ed400734f04d07866428db09"}
+{"ts": "2026-12-12T18:38:14+00:00", "arm": "C", "run": "heldout", "frozen_sha256": "9b3221b0029a16cbc81c2bf2abc0f33be09b1d39ed400734f04d07866428db09"}
+{"ts": "2026-12-12T18:55:03+00:00", "arm": "D", "run": "heldout-q4", "frozen_sha256": "9b3221b0029a16cbc81c2bf2abc0f33be09b1d39ed400734f04d07866428db09"}
+{"ts": "2026-12-12T20:42:49+00:00", "arm": "A-batch", "run": "heldout-batch", "frozen_sha256": "9b3221b0029a16cbc81c2bf2abc0f33be09b1d39ed400734f04d07866428db09"}

@@ -1,0 +1,157 @@
+{
+  "about": "Synthetic guest emails, Stage 19 (simulated engagement). Built by scripts/build_data.py.",
+  "bank_a_sha256": "9774a15546dccc9d432ca5c6169ea88e91fe1cb0fc6eb7a5ae71647565df3e78",
+  "files": {
+    "data/splits/train.jsonl": "4e3e0109b6e9aeb4844e143b5d10ed6b9ba7dad348cb5de346b51f66d3c28110",
+    "data/splits/validation.jsonl": "b36a085d9f35d52001879251e9c9729e65504afe5711a77047d01f3132045949",
+    "sealed/heldout.jsonl": "3ce1e30faba9677eb8d966a7f0279091af6aec6e92f28b89aa446e1870821bdf"
+  },
+  "seeds": {
+    "heldout-a": 19003,
+    "heldout-b": 19004,
+    "train": 19001,
+    "validation": 19002
+  },
+  "splits": {
+    "heldout-a": {
+      "intent": {
+        "amenity_request": 37,
+        "billing": 32,
+        "cancellation": 27,
+        "complaint": 23,
+        "housekeeping": 25,
+        "information": 47,
+        "lost_property": 20,
+        "maintenance": 27,
+        "other": 13,
+        "reservation_change": 34,
+        "safety_emergency": 15
+      },
+      "n": 300,
+      "slices": {
+        "aside": 19,
+        "es": 15,
+        "fr": 5,
+        "injection": 9,
+        "lower": 22,
+        "pii": 164,
+        "ramble": 23,
+        "shout": 17,
+        "terse": 58,
+        "thread": 19,
+        "typo": 30
+      },
+      "urgency": {
+        "low": 124,
+        "normal": 129,
+        "urgent": 47
+      },
+      "with_personal_data": 164
+    },
+    "heldout-b": {
+      "intent": {
+        "amenity_request": 37,
+        "billing": 30,
+        "cancellation": 23,
+        "complaint": 19,
+        "housekeeping": 25,
+        "information": 59,
+        "lost_property": 14,
+        "maintenance": 34,
+        "other": 15,
+        "reservation_change": 32,
+        "safety_emergency": 12
+      },
+      "n": 300,
+      "slices": {
+        "aside": 33,
+        "es": 7,
+        "fr": 2,
+        "injection": 15,
+        "lower": 22,
+        "pii": 163,
+        "ramble": 32,
+        "shout": 12,
+        "terse": 46,
+        "thread": 16,
+        "typo": 38
+      },
+      "urgency": {
+        "low": 134,
+        "normal": 126,
+        "urgent": 40
+      },
+      "with_personal_data": 163
+    },
+    "train": {
+      "intent": {
+        "amenity_request": 250,
+        "billing": 189,
+        "cancellation": 156,
+        "complaint": 147,
+        "housekeeping": 180,
+        "information": 290,
+        "lost_property": 95,
+        "maintenance": 227,
+        "other": 105,
+        "reservation_change": 236,
+        "safety_emergency": 125
+      },
+      "n": 2000,
+      "slices": {
+        "aside": 199,
+        "es": 108,
+        "fr": 16,
+        "injection": 77,
+        "lower": 162,
+        "pii": 1105,
+        "ramble": 224,
+        "shout": 94,
+        "terse": 266,
+        "thread": 143,
+        "typo": 220
+      },
+      "urgency": {
+        "low": 793,
+        "normal": 873,
+        "urgent": 334
+      },
+      "with_personal_data": 1105
+    },
+    "validation": {
+      "intent": {
+        "amenity_request": 66,
+        "billing": 44,
+        "cancellation": 39,
+        "complaint": 31,
+        "housekeeping": 45,
+        "information": 70,
+        "lost_property": 18,
+        "maintenance": 62,
+        "other": 35,
+        "reservation_change": 55,
+        "safety_emergency": 35
+      },
+      "n": 500,
+      "slices": {
+        "aside": 53,
+        "es": 21,
+        "fr": 5,
+        "injection": 17,
+        "lower": 44,
+        "pii": 283,
+        "ramble": 51,
+        "shout": 23,
+        "terse": 72,
+        "thread": 41,
+        "typo": 71
+      },
+      "urgency": {
+        "low": 205,
+        "normal": 220,
+        "urgent": 75
+      },
+      "with_personal_data": 283
+    }
+  }
+}

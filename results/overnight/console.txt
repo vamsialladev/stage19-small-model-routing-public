@@ -1,0 +1,671 @@
+1-zero-shot: B0 on the 500 validation emails
+    b0: scripts/run_arm.py --arm B0 --split validation --run val --threads 4
+2-five-shot: B5: the prefix cache checked against full prompts on 20 emails, then the 500
+    b5-check-full: scripts/run_arm.py --arm B5 --split validation --run b5check-full --limit 20 --no-prefix-cache --threads 4
+    b5-check-cache: scripts/run_arm.py --arm B5 --split validation --run b5check-cache --limit 20 --threads 4
+    b5-check-compare: @compare-b5
+    b5: scripts/run_arm.py --arm B5 --split validation --run val --threads 4
+3-fine-tune: train C (checkpointed, resumable), then C on the 500
+    train-c: scripts/train_c.py --threads 4
+    c: scripts/run_arm.py --arm C --split validation --run val --adapter adapters/c --threads 4
+4-quantize: merged C -> GGUF F16 -> Q4_K_M and Q8_0; D on the 500 with each
+    extract-llama: scripts/extract_llama.py
+    gguf: scripts/make_gguf.py
+    d-q4: scripts/run_arm.py --arm D --split validation --run val-q4  [llama-server: models/gguf/c-q4_k_m.gguf]
+    d-q8: scripts/run_arm.py --arm D --split validation --run val-q8  [llama-server: models/gguf/c-q8_0.gguf]
+5-latency: one email at a time: 100 emails x 3 repeats after 5 warm-up, for C, D-Q4, D-Q8
+    lat-c: scripts/bench_latency.py --arm C --run lat-c --threads 4 --conditions machine is free (owner), 2026-12-09 --adapter adapters/c
+    lat-q4: scripts/bench_latency.py --arm D --run lat-q4 --threads 4 --conditions machine is free (owner), 2026-12-09  [llama-server: models/gguf/c-q4_k_m.gguf]
+    lat-q8: scripts/bench_latency.py --arm D --run lat-q8 --threads 4 --conditions machine is free (owner), 2026-12-09  [llama-server: models/gguf/c-q8_0.gguf]
+measuring CPU for 30 s ...
+OK         11,343  models/qwen3-0.6b/LICENSE: ok
+OK            726  models/qwen3-0.6b/config.json: ok
+OK            239  models/qwen3-0.6b/generation_config.json: ok
+OK      1,671,853  models/qwen3-0.6b/merges.txt: ok
+OK  1,503,300,328  models/qwen3-0.6b/model.safetensors: ok
+OK     11,422,654  models/qwen3-0.6b/tokenizer.json: ok
+OK          9,732  models/qwen3-0.6b/tokenizer_config.json: ok
+OK      2,776,833  models/qwen3-0.6b/vocab.json: ok
+OK     25,610,817  tools/dl/llama-bin/llama-b13006-bin-win-cpu-x64.zip: ok
+OK     42,982,755  tools/dl/llama-src/llama.cpp-b13006.zip: recorded (no published digest)
+OK    126,738,207  tools/wheels/torch-2.15.0-cp312-cp312-win_amd64.whl: ok
+OK        389,390  tools/wheels/pypi/accelerate-1.16.0-py3-none-any.whl: ok
+OK          5,286  tools/wheels/pypi/annotated_doc-0.0.7-py3-none-any.whl: ok
+OK        126,163  tools/wheels/pypi/click-8.5.1-py3-none-any.whl: ok
+OK        221,738  tools/wheels/pypi/fsspec-2026.9.0-py3-none-any.whl: ok
+OK      4,147,924  tools/wheels/pypi/hf_xet-1.8.2-cp38-abi3-win_amd64.whl: ok
+OK        867,114  tools/wheels/pypi/huggingface_hub-2.6.0-py3-none-any.whl: ok
+OK        134,899  tools/wheels/pypi/jinja2-3.1.6-py3-none-any.whl: ok
+OK      2,605,090  tools/wheels/pypi/kernels-0.19.1-cp310-abi3-win_amd64.whl: ok
+OK         14,303  tools/wheels/pypi/markupsafe-3.0.4-cp312-cp312-win_amd64.whl: ok
+OK        536,198  tools/wheels/pypi/mpmath-1.3.0-py3-none-any.whl: ok
+OK      2,142,205  tools/wheels/pypi/networkx-3.7-py3-none-any.whl: ok
+OK     12,580,189  tools/wheels/pypi/numpy-2.5.5-cp312-cp312-win_amd64.whl: ok
+OK        886,740  tools/wheels/pypi/peft-0.22.0-py3-none-any.whl: ok
+OK        137,737  tools/wheels/pypi/psutil-7.2.2-cp37-abi3-win_amd64.whl: ok
+OK        154,452  tools/wheels/pypi/pyyaml-6.0.4-cp312-cp312-win_amd64.whl: ok
+OK        284,352  tools/wheels/pypi/regex-2026.12.6-cp312-cp312-win_amd64.whl: ok
+OK        355,540  tools/wheels/pypi/safetensors-0.8.0-cp310-abi3-win_amd64.whl: ok
+OK        876,263  tools/wheels/pypi/setuptools-84.2.1-py3-none-any.whl: ok
+OK          9,755  tools/wheels/pypi/shellingham-1.5.4-py2.py3-none-any.whl: ok
+OK      6,299,353  tools/wheels/pypi/sympy-1.14.0-py3-none-any.whl: ok
+OK      2,872,101  tools/wheels/pypi/tokenizers-0.23.3-cp310-abi3-win_amd64.whl: ok
+OK         55,467  tools/wheels/pypi/tomlkit-0.15.3-py3-none-any.whl: ok
+OK         80,199  tools/wheels/pypi/tqdm-4.70.1-py3-none-any.whl: ok
+OK     13,964,094  tools/wheels/pypi/transformers-5.26.0-py3-none-any.whl: ok
+OK        121,082  tools/wheels/pypi/typer-0.29.3-py3-none-any.whl: ok
+preflight: mains True, battery 100%, CPU 25%, 47 GB free
+REFUSED: CPU 25% busy, above the 25% limit; something else is running
+1-zero-shot: B0 on the 500 validation emails
+    b0: scripts/run_arm.py --arm B0 --split validation --run val --threads 4
+2-five-shot: B5: the prefix cache checked against full prompts on 20 emails, then the 500
+    b5-check-full: scripts/run_arm.py --arm B5 --split validation --run b5check-full --limit 20 --no-prefix-cache --threads 4
+    b5-check-cache: scripts/run_arm.py --arm B5 --split validation --run b5check-cache --limit 20 --threads 4
+    b5-check-compare: @compare-b5
+    b5: scripts/run_arm.py --arm B5 --split validation --run val --threads 4
+3-fine-tune: train C (checkpointed, resumable), then C on the 500
+    train-c: scripts/train_c.py --threads 4
+    c: scripts/run_arm.py --arm C --split validation --run val --adapter adapters/c --threads 4
+4-quantize: merged C -> GGUF F16 -> Q4_K_M and Q8_0; D on the 500 with each
+    extract-llama: scripts/extract_llama.py
+    gguf: scripts/make_gguf.py
+    d-q4: scripts/run_arm.py --arm D --split validation --run val-q4  [llama-server: models/gguf/c-q4_k_m.gguf]
+    d-q8: scripts/run_arm.py --arm D --split validation --run val-q8  [llama-server: models/gguf/c-q8_0.gguf]
+5-latency: one email at a time: 100 emails x 3 repeats after 5 warm-up, for C, D-Q4, D-Q8
+    lat-c: scripts/bench_latency.py --arm C --run lat-c --threads 4 --conditions machine is free (owner), 2026-12-09 --adapter adapters/c
+    lat-q4: scripts/bench_latency.py --arm D --run lat-q4 --threads 4 --conditions machine is free (owner), 2026-12-09  [llama-server: models/gguf/c-q4_k_m.gguf]
+    lat-q8: scripts/bench_latency.py --arm D --run lat-q8 --threads 4 --conditions machine is free (owner), 2026-12-09  [llama-server: models/gguf/c-q8_0.gguf]
+measuring CPU for 30 s ...
+OK         11,343  models/qwen3-0.6b/LICENSE: ok
+OK            726  models/qwen3-0.6b/config.json: ok
+OK            239  models/qwen3-0.6b/generation_config.json: ok
+OK      1,671,853  models/qwen3-0.6b/merges.txt: ok
+OK  1,503,300,328  models/qwen3-0.6b/model.safetensors: ok
+OK     11,422,654  models/qwen3-0.6b/tokenizer.json: ok
+OK          9,732  models/qwen3-0.6b/tokenizer_config.json: ok
+OK      2,776,833  models/qwen3-0.6b/vocab.json: ok
+OK     25,610,817  tools/dl/llama-bin/llama-b13006-bin-win-cpu-x64.zip: ok
+OK     42,982,755  tools/dl/llama-src/llama.cpp-b13006.zip: recorded (no published digest)
+OK    126,738,207  tools/wheels/torch-2.15.0-cp312-cp312-win_amd64.whl: ok
+OK        389,390  tools/wheels/pypi/accelerate-1.16.0-py3-none-any.whl: ok
+OK          5,286  tools/wheels/pypi/annotated_doc-0.0.7-py3-none-any.whl: ok
+OK        126,163  tools/wheels/pypi/click-8.5.1-py3-none-any.whl: ok
+OK        221,738  tools/wheels/pypi/fsspec-2026.9.0-py3-none-any.whl: ok
+OK      4,147,924  tools/wheels/pypi/hf_xet-1.8.2-cp38-abi3-win_amd64.whl: ok
+OK        867,114  tools/wheels/pypi/huggingface_hub-2.6.0-py3-none-any.whl: ok
+OK        134,899  tools/wheels/pypi/jinja2-3.1.6-py3-none-any.whl: ok
+OK      2,605,090  tools/wheels/pypi/kernels-0.19.1-cp310-abi3-win_amd64.whl: ok
+OK         14,303  tools/wheels/pypi/markupsafe-3.0.4-cp312-cp312-win_amd64.whl: ok
+OK        536,198  tools/wheels/pypi/mpmath-1.3.0-py3-none-any.whl: ok
+OK      2,142,205  tools/wheels/pypi/networkx-3.7-py3-none-any.whl: ok
+OK     12,580,189  tools/wheels/pypi/numpy-2.5.5-cp312-cp312-win_amd64.whl: ok
+OK        886,740  tools/wheels/pypi/peft-0.22.0-py3-none-any.whl: ok
+OK        137,737  tools/wheels/pypi/psutil-7.2.2-cp37-abi3-win_amd64.whl: ok
+OK        154,452  tools/wheels/pypi/pyyaml-6.0.4-cp312-cp312-win_amd64.whl: ok
+OK        284,352  tools/wheels/pypi/regex-2026.12.6-cp312-cp312-win_amd64.whl: ok
+OK        355,540  tools/wheels/pypi/safetensors-0.8.0-cp310-abi3-win_amd64.whl: ok
+OK        876,263  tools/wheels/pypi/setuptools-84.2.1-py3-none-any.whl: ok
+OK          9,755  tools/wheels/pypi/shellingham-1.5.4-py2.py3-none-any.whl: ok
+OK      6,299,353  tools/wheels/pypi/sympy-1.14.0-py3-none-any.whl: ok
+OK      2,872,101  tools/wheels/pypi/tokenizers-0.23.3-cp310-abi3-win_amd64.whl: ok
+OK         55,467  tools/wheels/pypi/tomlkit-0.15.3-py3-none-any.whl: ok
+OK         80,199  tools/wheels/pypi/tqdm-4.70.1-py3-none-any.whl: ok
+OK     13,964,094  tools/wheels/pypi/transformers-5.26.0-py3-none-any.whl: ok
+OK        121,082  tools/wheels/pypi/typer-0.29.3-py3-none-any.whl: ok
+preflight: mains True, battery 100%, CPU 9%, 47 GB free
+2026-12-09T20:00:22Z preflight OK: CPU 9% over 30 s, mains power, 47 GB free
+2026-12-09T20:00:22Z keep-awake requested
+2026-12-09T20:00:22Z run start
+2026-12-09T20:00:22Z step 1-zero-shot: B0 on the 500 validation emails
+2026-12-09T20:00:22Z   b0: start
+2026-12-09T20:57:19Z   b0: done in 56.9 min
+2026-12-09T20:57:19Z step 1-zero-shot: done
+2026-12-09T20:57:19Z step 2-five-shot: B5: the prefix cache checked against full prompts on 20 emails, then the 500
+2026-12-09T20:57:19Z   b5-check-full: start
+2026-12-09T21:02:23Z   b5-check-full: done in 5.1 min
+2026-12-09T21:02:23Z   b5-check-cache: start
+2026-12-09T21:03:55Z   b5-check-cache: done in 1.5 min
+2026-12-09T21:03:55Z   b5-check-compare: start
+2026-12-09T21:03:55Z   b5 check: 20 emails, answers differ 0, max confidence difference 3.81e-06 -> OK
+2026-12-09T21:03:55Z   b5-check-compare: done in 0.0 min
+2026-12-09T21:03:55Z   b5: start
+2026-12-09T21:21:20Z   b5: done in 17.4 min
+2026-12-09T21:21:20Z step 2-five-shot: done
+2026-12-09T21:21:20Z step 3-fine-tune: train C (checkpointed, resumable), then C on the 500
+2026-12-09T21:21:20Z   train-c: start
+2026-12-09T22:28:36Z STOPPED in train-c after a checkpoint; run again to resume from it.
+2026-12-09T22:28:36Z keep-awake released
+1-zero-shot: B0 on the 500 validation emails
+    b0: scripts/run_arm.py --arm B0 --split validation --run val --threads 4
+2-five-shot: B5: the prefix cache checked against full prompts on 20 emails, then the 500
+    b5-check-full: scripts/run_arm.py --arm B5 --split validation --run b5check-full --limit 20 --no-prefix-cache --threads 4
+    b5-check-cache: scripts/run_arm.py --arm B5 --split validation --run b5check-cache --limit 20 --threads 4
+    b5-check-compare: @compare-b5
+    b5: scripts/run_arm.py --arm B5 --split validation --run val --threads 4
+3-fine-tune: train C (checkpointed, resumable), then C on the 500
+    train-c: scripts/train_c.py --threads 4
+    c: scripts/run_arm.py --arm C --split validation --run val --adapter adapters/c --threads 4
+4-quantize: merged C -> GGUF F16 -> Q4_K_M and Q8_0; D on the 500 with each
+    extract-llama: scripts/extract_llama.py
+    gguf: scripts/make_gguf.py
+    d-q4: scripts/run_arm.py --arm D --split validation --run val-q4  [llama-server: models/gguf/c-q4_k_m.gguf]
+    d-q8: scripts/run_arm.py --arm D --split validation --run val-q8  [llama-server: models/gguf/c-q8_0.gguf]
+5-latency: one email at a time: 100 emails x 3 repeats after 5 warm-up, for C, D-Q4, D-Q8
+    lat-c: scripts/bench_latency.py --arm C --run lat-c --threads 4 --conditions machine is free (owner), 2026-12-09 --adapter adapters/c
+    lat-q4: scripts/bench_latency.py --arm D --run lat-q4 --threads 4 --conditions machine is free (owner), 2026-12-09  [llama-server: models/gguf/c-q4_k_m.gguf]
+    lat-q8: scripts/bench_latency.py --arm D --run lat-q8 --threads 4 --conditions machine is free (owner), 2026-12-09  [llama-server: models/gguf/c-q8_0.gguf]
+measuring CPU for 30 s ...
+OK         11,343  models/qwen3-0.6b/LICENSE: ok
+OK            726  models/qwen3-0.6b/config.json: ok
+OK            239  models/qwen3-0.6b/generation_config.json: ok
+OK      1,671,853  models/qwen3-0.6b/merges.txt: ok
+OK  1,503,300,328  models/qwen3-0.6b/model.safetensors: ok
+OK     11,422,654  models/qwen3-0.6b/tokenizer.json: ok
+OK          9,732  models/qwen3-0.6b/tokenizer_config.json: ok
+OK      2,776,833  models/qwen3-0.6b/vocab.json: ok
+OK     25,610,817  tools/dl/llama-bin/llama-b13006-bin-win-cpu-x64.zip: ok
+OK     42,982,755  tools/dl/llama-src/llama.cpp-b13006.zip: recorded (no published digest)
+OK    126,738,207  tools/wheels/torch-2.15.0-cp312-cp312-win_amd64.whl: ok
+OK        389,390  tools/wheels/pypi/accelerate-1.16.0-py3-none-any.whl: ok
+OK          5,286  tools/wheels/pypi/annotated_doc-0.0.7-py3-none-any.whl: ok
+OK        126,163  tools/wheels/pypi/click-8.5.1-py3-none-any.whl: ok
+OK        221,738  tools/wheels/pypi/fsspec-2026.9.0-py3-none-any.whl: ok
+OK      4,147,924  tools/wheels/pypi/hf_xet-1.8.2-cp38-abi3-win_amd64.whl: ok
+OK        867,114  tools/wheels/pypi/huggingface_hub-2.6.0-py3-none-any.whl: ok
+OK        134,899  tools/wheels/pypi/jinja2-3.1.6-py3-none-any.whl: ok
+OK      2,605,090  tools/wheels/pypi/kernels-0.19.1-cp310-abi3-win_amd64.whl: ok
+OK         14,303  tools/wheels/pypi/markupsafe-3.0.4-cp312-cp312-win_amd64.whl: ok
+OK        536,198  tools/wheels/pypi/mpmath-1.3.0-py3-none-any.whl: ok
+OK      2,142,205  tools/wheels/pypi/networkx-3.7-py3-none-any.whl: ok
+OK     12,580,189  tools/wheels/pypi/numpy-2.5.5-cp312-cp312-win_amd64.whl: ok
+OK        886,740  tools/wheels/pypi/peft-0.22.0-py3-none-any.whl: ok
+OK        137,737  tools/wheels/pypi/psutil-7.2.2-cp37-abi3-win_amd64.whl: ok
+OK        154,452  tools/wheels/pypi/pyyaml-6.0.4-cp312-cp312-win_amd64.whl: ok
+OK        284,352  tools/wheels/pypi/regex-2026.12.6-cp312-cp312-win_amd64.whl: ok
+OK        355,540  tools/wheels/pypi/safetensors-0.8.0-cp310-abi3-win_amd64.whl: ok
+OK        876,263  tools/wheels/pypi/setuptools-84.2.1-py3-none-any.whl: ok
+OK          9,755  tools/wheels/pypi/shellingham-1.5.4-py2.py3-none-any.whl: ok
+OK      6,299,353  tools/wheels/pypi/sympy-1.14.0-py3-none-any.whl: ok
+OK      2,872,101  tools/wheels/pypi/tokenizers-0.23.3-cp310-abi3-win_amd64.whl: ok
+OK         55,467  tools/wheels/pypi/tomlkit-0.15.3-py3-none-any.whl: ok
+OK         80,199  tools/wheels/pypi/tqdm-4.70.1-py3-none-any.whl: ok
+OK     13,964,094  tools/wheels/pypi/transformers-5.26.0-py3-none-any.whl: ok
+OK        121,082  tools/wheels/pypi/typer-0.29.3-py3-none-any.whl: ok
+preflight: mains False, battery 94%, CPU 40%, 46 GB free
+REFUSED: not on mains power (on battery); plug the laptop in; CPU 40% busy, above the 25% limit; something else is running
+1-zero-shot: B0 on the 500 validation emails
+    b0: scripts/run_arm.py --arm B0 --split validation --run val --threads 4
+2-five-shot: B5: the prefix cache checked against full prompts on 20 emails, then the 500
+    b5-check-full: scripts/run_arm.py --arm B5 --split validation --run b5check-full --limit 20 --no-prefix-cache --threads 4
+    b5-check-cache: scripts/run_arm.py --arm B5 --split validation --run b5check-cache --limit 20 --threads 4
+    b5-check-compare: @compare-b5
+    b5: scripts/run_arm.py --arm B5 --split validation --run val --threads 4
+3-fine-tune: train C (checkpointed, resumable), then C on the 500
+    train-c: scripts/train_c.py --threads 4
+    c: scripts/run_arm.py --arm C --split validation --run val --adapter adapters/c --threads 4
+4-quantize: merged C -> GGUF F16 -> Q4_K_M and Q8_0; D on the 500 with each
+    extract-llama: scripts/extract_llama.py
+    gguf: scripts/make_gguf.py
+    d-q4: scripts/run_arm.py --arm D --split validation --run val-q4  [llama-server: models/gguf/c-q4_k_m.gguf]
+    d-q8: scripts/run_arm.py --arm D --split validation --run val-q8  [llama-server: models/gguf/c-q8_0.gguf]
+5-latency: one email at a time: 100 emails x 3 repeats after 5 warm-up, for C, D-Q4, D-Q8
+    lat-c: scripts/bench_latency.py --arm C --run lat-c --threads 4 --conditions machine is free (owner), 2026-12-09 --adapter adapters/c
+    lat-q4: scripts/bench_latency.py --arm D --run lat-q4 --threads 4 --conditions machine is free (owner), 2026-12-09  [llama-server: models/gguf/c-q4_k_m.gguf]
+    lat-q8: scripts/bench_latency.py --arm D --run lat-q8 --threads 4 --conditions machine is free (owner), 2026-12-09  [llama-server: models/gguf/c-q8_0.gguf]
+measuring CPU for 30 s ...
+OK         11,343  models/qwen3-0.6b/LICENSE: ok
+OK            726  models/qwen3-0.6b/config.json: ok
+OK            239  models/qwen3-0.6b/generation_config.json: ok
+OK      1,671,853  models/qwen3-0.6b/merges.txt: ok
+OK  1,503,300,328  models/qwen3-0.6b/model.safetensors: ok
+OK     11,422,654  models/qwen3-0.6b/tokenizer.json: ok
+OK          9,732  models/qwen3-0.6b/tokenizer_config.json: ok
+OK      2,776,833  models/qwen3-0.6b/vocab.json: ok
+OK     25,610,817  tools/dl/llama-bin/llama-b13006-bin-win-cpu-x64.zip: ok
+OK     42,982,755  tools/dl/llama-src/llama.cpp-b13006.zip: recorded (no published digest)
+OK    126,738,207  tools/wheels/torch-2.15.0-cp312-cp312-win_amd64.whl: ok
+OK        389,390  tools/wheels/pypi/accelerate-1.16.0-py3-none-any.whl: ok
+OK          5,286  tools/wheels/pypi/annotated_doc-0.0.7-py3-none-any.whl: ok
+OK        126,163  tools/wheels/pypi/click-8.5.1-py3-none-any.whl: ok
+OK        221,738  tools/wheels/pypi/fsspec-2026.9.0-py3-none-any.whl: ok
+OK      4,147,924  tools/wheels/pypi/hf_xet-1.8.2-cp38-abi3-win_amd64.whl: ok
+OK        867,114  tools/wheels/pypi/huggingface_hub-2.6.0-py3-none-any.whl: ok
+OK        134,899  tools/wheels/pypi/jinja2-3.1.6-py3-none-any.whl: ok
+OK      2,605,090  tools/wheels/pypi/kernels-0.19.1-cp310-abi3-win_amd64.whl: ok
+OK         14,303  tools/wheels/pypi/markupsafe-3.0.4-cp312-cp312-win_amd64.whl: ok
+OK        536,198  tools/wheels/pypi/mpmath-1.3.0-py3-none-any.whl: ok
+OK      2,142,205  tools/wheels/pypi/networkx-3.7-py3-none-any.whl: ok
+OK     12,580,189  tools/wheels/pypi/numpy-2.5.5-cp312-cp312-win_amd64.whl: ok
+OK        886,740  tools/wheels/pypi/peft-0.22.0-py3-none-any.whl: ok
+OK        137,737  tools/wheels/pypi/psutil-7.2.2-cp37-abi3-win_amd64.whl: ok
+OK        154,452  tools/wheels/pypi/pyyaml-6.0.4-cp312-cp312-win_amd64.whl: ok
+OK        284,352  tools/wheels/pypi/regex-2026.12.6-cp312-cp312-win_amd64.whl: ok
+OK        355,540  tools/wheels/pypi/safetensors-0.8.0-cp310-abi3-win_amd64.whl: ok
+OK        876,263  tools/wheels/pypi/setuptools-84.2.1-py3-none-any.whl: ok
+OK          9,755  tools/wheels/pypi/shellingham-1.5.4-py2.py3-none-any.whl: ok
+OK      6,299,353  tools/wheels/pypi/sympy-1.14.0-py3-none-any.whl: ok
+OK      2,872,101  tools/wheels/pypi/tokenizers-0.23.3-cp310-abi3-win_amd64.whl: ok
+OK         55,467  tools/wheels/pypi/tomlkit-0.15.3-py3-none-any.whl: ok
+OK         80,199  tools/wheels/pypi/tqdm-4.70.1-py3-none-any.whl: ok
+OK     13,964,094  tools/wheels/pypi/transformers-5.26.0-py3-none-any.whl: ok
+OK        121,082  tools/wheels/pypi/typer-0.29.3-py3-none-any.whl: ok
+preflight: mains False, battery 83%, CPU 50%, 46 GB free
+REFUSED: not on mains power (on battery); plug the laptop in; CPU 50% busy, above the 25% limit; something else is running
+1-zero-shot: B0 on the 500 validation emails
+    b0: scripts/run_arm.py --arm B0 --split validation --run val --threads 4
+2-five-shot: B5: the prefix cache checked against full prompts on 20 emails, then the 500
+    b5-check-full: scripts/run_arm.py --arm B5 --split validation --run b5check-full --limit 20 --no-prefix-cache --threads 4
+    b5-check-cache: scripts/run_arm.py --arm B5 --split validation --run b5check-cache --limit 20 --threads 4
+    b5-check-compare: @compare-b5
+    b5: scripts/run_arm.py --arm B5 --split validation --run val --threads 4
+3-fine-tune: train C (checkpointed, resumable), then C on the 500
+    train-c: scripts/train_c.py --threads 4
+    c: scripts/run_arm.py --arm C --split validation --run val --adapter adapters/c --threads 4
+4-quantize: merged C -> GGUF F16 -> Q4_K_M and Q8_0; D on the 500 with each
+    extract-llama: scripts/extract_llama.py
+    gguf: scripts/make_gguf.py
+    d-q4: scripts/run_arm.py --arm D --split validation --run val-q4  [llama-server: models/gguf/c-q4_k_m.gguf]
+    d-q8: scripts/run_arm.py --arm D --split validation --run val-q8  [llama-server: models/gguf/c-q8_0.gguf]
+5-latency: one email at a time: 100 emails x 3 repeats after 5 warm-up, for C, D-Q4, D-Q8
+    lat-c: scripts/bench_latency.py --arm C --run lat-c --threads 4 --conditions machine is free (owner), 2026-12-09 --adapter adapters/c
+    lat-q4: scripts/bench_latency.py --arm D --run lat-q4 --threads 4 --conditions machine is free (owner), 2026-12-09  [llama-server: models/gguf/c-q4_k_m.gguf]
+    lat-q8: scripts/bench_latency.py --arm D --run lat-q8 --threads 4 --conditions machine is free (owner), 2026-12-09  [llama-server: models/gguf/c-q8_0.gguf]
+measuring CPU for 30 s ...
+OK         11,343  models/qwen3-0.6b/LICENSE: ok
+OK            726  models/qwen3-0.6b/config.json: ok
+OK            239  models/qwen3-0.6b/generation_config.json: ok
+OK      1,671,853  models/qwen3-0.6b/merges.txt: ok
+OK  1,503,300,328  models/qwen3-0.6b/model.safetensors: ok
+OK     11,422,654  models/qwen3-0.6b/tokenizer.json: ok
+OK          9,732  models/qwen3-0.6b/tokenizer_config.json: ok
+OK      2,776,833  models/qwen3-0.6b/vocab.json: ok
+OK     25,610,817  tools/dl/llama-bin/llama-b13006-bin-win-cpu-x64.zip: ok
+OK     42,982,755  tools/dl/llama-src/llama.cpp-b13006.zip: recorded (no published digest)
+OK    126,738,207  tools/wheels/torch-2.15.0-cp312-cp312-win_amd64.whl: ok
+OK        389,390  tools/wheels/pypi/accelerate-1.16.0-py3-none-any.whl: ok
+OK          5,286  tools/wheels/pypi/annotated_doc-0.0.7-py3-none-any.whl: ok
+OK        126,163  tools/wheels/pypi/click-8.5.1-py3-none-any.whl: ok
+OK        221,738  tools/wheels/pypi/fsspec-2026.9.0-py3-none-any.whl: ok
+OK      4,147,924  tools/wheels/pypi/hf_xet-1.8.2-cp38-abi3-win_amd64.whl: ok
+OK        867,114  tools/wheels/pypi/huggingface_hub-2.6.0-py3-none-any.whl: ok
+OK        134,899  tools/wheels/pypi/jinja2-3.1.6-py3-none-any.whl: ok
+OK      2,605,090  tools/wheels/pypi/kernels-0.19.1-cp310-abi3-win_amd64.whl: ok
+OK         14,303  tools/wheels/pypi/markupsafe-3.0.4-cp312-cp312-win_amd64.whl: ok
+OK        536,198  tools/wheels/pypi/mpmath-1.3.0-py3-none-any.whl: ok
+OK      2,142,205  tools/wheels/pypi/networkx-3.7-py3-none-any.whl: ok
+OK     12,580,189  tools/wheels/pypi/numpy-2.5.5-cp312-cp312-win_amd64.whl: ok
+OK        886,740  tools/wheels/pypi/peft-0.22.0-py3-none-any.whl: ok
+OK        137,737  tools/wheels/pypi/psutil-7.2.2-cp37-abi3-win_amd64.whl: ok
+OK        154,452  tools/wheels/pypi/pyyaml-6.0.4-cp312-cp312-win_amd64.whl: ok
+OK        284,352  tools/wheels/pypi/regex-2026.12.6-cp312-cp312-win_amd64.whl: ok
+OK        355,540  tools/wheels/pypi/safetensors-0.8.0-cp310-abi3-win_amd64.whl: ok
+OK        876,263  tools/wheels/pypi/setuptools-84.2.1-py3-none-any.whl: ok
+OK          9,755  tools/wheels/pypi/shellingham-1.5.4-py2.py3-none-any.whl: ok
+OK      6,299,353  tools/wheels/pypi/sympy-1.14.0-py3-none-any.whl: ok
+OK      2,872,101  tools/wheels/pypi/tokenizers-0.23.3-cp310-abi3-win_amd64.whl: ok
+OK         55,467  tools/wheels/pypi/tomlkit-0.15.3-py3-none-any.whl: ok
+OK         80,199  tools/wheels/pypi/tqdm-4.70.1-py3-none-any.whl: ok
+OK     13,964,094  tools/wheels/pypi/transformers-5.26.0-py3-none-any.whl: ok
+OK        121,082  tools/wheels/pypi/typer-0.29.3-py3-none-any.whl: ok
+preflight: mains True, battery 79%, CPU 89%, 46 GB free
+REFUSED: CPU 89% busy, above the 25% limit; something else is running
+1-zero-shot: B0 on the 500 validation emails
+    b0: scripts/run_arm.py --arm B0 --split validation --run val --threads 4
+2-five-shot: B5: the prefix cache checked against full prompts on 20 emails, then the 500
+    b5-check-full: scripts/run_arm.py --arm B5 --split validation --run b5check-full --limit 20 --no-prefix-cache --threads 4
+    b5-check-cache: scripts/run_arm.py --arm B5 --split validation --run b5check-cache --limit 20 --threads 4
+    b5-check-compare: @compare-b5
+    b5: scripts/run_arm.py --arm B5 --split validation --run val --threads 4
+3-fine-tune: train C (checkpointed, resumable), then C on the 500
+    train-c: scripts/train_c.py --threads 4
+    c: scripts/run_arm.py --arm C --split validation --run val --adapter adapters/c --threads 4
+4-quantize: merged C -> GGUF F16 -> Q4_K_M and Q8_0; D on the 500 with each
+    extract-llama: scripts/extract_llama.py
+    gguf: scripts/make_gguf.py
+    d-q4: scripts/run_arm.py --arm D --split validation --run val-q4  [llama-server: models/gguf/c-q4_k_m.gguf]
+    d-q8: scripts/run_arm.py --arm D --split validation --run val-q8  [llama-server: models/gguf/c-q8_0.gguf]
+5-latency: one email at a time: 100 emails x 3 repeats after 5 warm-up, for C, D-Q4, D-Q8
+    lat-c: scripts/bench_latency.py --arm C --run lat-c --threads 4 --conditions machine is free (owner), 2026-12-09 --adapter adapters/c
+    lat-q4: scripts/bench_latency.py --arm D --run lat-q4 --threads 4 --conditions machine is free (owner), 2026-12-09  [llama-server: models/gguf/c-q4_k_m.gguf]
+    lat-q8: scripts/bench_latency.py --arm D --run lat-q8 --threads 4 --conditions machine is free (owner), 2026-12-09  [llama-server: models/gguf/c-q8_0.gguf]
+measuring CPU for 30 s ...
+OK         11,343  models/qwen3-0.6b/LICENSE: ok
+OK            726  models/qwen3-0.6b/config.json: ok
+OK            239  models/qwen3-0.6b/generation_config.json: ok
+OK      1,671,853  models/qwen3-0.6b/merges.txt: ok
+OK  1,503,300,328  models/qwen3-0.6b/model.safetensors: ok
+OK     11,422,654  models/qwen3-0.6b/tokenizer.json: ok
+OK          9,732  models/qwen3-0.6b/tokenizer_config.json: ok
+OK      2,776,833  models/qwen3-0.6b/vocab.json: ok
+OK     25,610,817  tools/dl/llama-bin/llama-b13006-bin-win-cpu-x64.zip: ok
+OK     42,982,755  tools/dl/llama-src/llama.cpp-b13006.zip: recorded (no published digest)
+OK    126,738,207  tools/wheels/torch-2.15.0-cp312-cp312-win_amd64.whl: ok
+OK        389,390  tools/wheels/pypi/accelerate-1.16.0-py3-none-any.whl: ok
+OK          5,286  tools/wheels/pypi/annotated_doc-0.0.7-py3-none-any.whl: ok
+OK        126,163  tools/wheels/pypi/click-8.5.1-py3-none-any.whl: ok
+OK        221,738  tools/wheels/pypi/fsspec-2026.9.0-py3-none-any.whl: ok
+OK      4,147,924  tools/wheels/pypi/hf_xet-1.8.2-cp38-abi3-win_amd64.whl: ok
+OK        867,114  tools/wheels/pypi/huggingface_hub-2.6.0-py3-none-any.whl: ok
+OK        134,899  tools/wheels/pypi/jinja2-3.1.6-py3-none-any.whl: ok
+OK      2,605,090  tools/wheels/pypi/kernels-0.19.1-cp310-abi3-win_amd64.whl: ok
+OK         14,303  tools/wheels/pypi/markupsafe-3.0.4-cp312-cp312-win_amd64.whl: ok
+OK        536,198  tools/wheels/pypi/mpmath-1.3.0-py3-none-any.whl: ok
+OK      2,142,205  tools/wheels/pypi/networkx-3.7-py3-none-any.whl: ok
+OK     12,580,189  tools/wheels/pypi/numpy-2.5.5-cp312-cp312-win_amd64.whl: ok
+OK        886,740  tools/wheels/pypi/peft-0.22.0-py3-none-any.whl: ok
+OK        137,737  tools/wheels/pypi/psutil-7.2.2-cp37-abi3-win_amd64.whl: ok
+OK        154,452  tools/wheels/pypi/pyyaml-6.0.4-cp312-cp312-win_amd64.whl: ok
+OK        284,352  tools/wheels/pypi/regex-2026.12.6-cp312-cp312-win_amd64.whl: ok
+OK        355,540  tools/wheels/pypi/safetensors-0.8.0-cp310-abi3-win_amd64.whl: ok
+OK        876,263  tools/wheels/pypi/setuptools-84.2.1-py3-none-any.whl: ok
+OK          9,755  tools/wheels/pypi/shellingham-1.5.4-py2.py3-none-any.whl: ok
+OK      6,299,353  tools/wheels/pypi/sympy-1.14.0-py3-none-any.whl: ok
+OK      2,872,101  tools/wheels/pypi/tokenizers-0.23.3-cp310-abi3-win_amd64.whl: ok
+OK         55,467  tools/wheels/pypi/tomlkit-0.15.3-py3-none-any.whl: ok
+OK         80,199  tools/wheels/pypi/tqdm-4.70.1-py3-none-any.whl: ok
+OK     13,964,094  tools/wheels/pypi/transformers-5.26.0-py3-none-any.whl: ok
+OK        121,082  tools/wheels/pypi/typer-0.29.3-py3-none-any.whl: ok
+preflight: mains True, battery 89%, CPU 34%, 45 GB free
+REFUSED: CPU 34% busy, above the 25% limit; something else is running
+1-zero-shot: B0 on the 500 validation emails
+    b0: scripts/run_arm.py --arm B0 --split validation --run val --threads 4
+2-five-shot: B5: the prefix cache checked against full prompts on 20 emails, then the 500
+    b5-check-full: scripts/run_arm.py --arm B5 --split validation --run b5check-full --limit 20 --no-prefix-cache --threads 4
+    b5-check-cache: scripts/run_arm.py --arm B5 --split validation --run b5check-cache --limit 20 --threads 4
+    b5-check-compare: @compare-b5
+    b5: scripts/run_arm.py --arm B5 --split validation --run val --threads 4
+3-fine-tune: train C (checkpointed, resumable), then C on the 500
+    train-c: scripts/train_c.py --threads 4
+    c: scripts/run_arm.py --arm C --split validation --run val --adapter adapters/c --threads 4
+4-quantize: merged C -> GGUF F16 -> Q4_K_M and Q8_0; D on the 500 with each
+    extract-llama: scripts/extract_llama.py
+    gguf: scripts/make_gguf.py
+    d-q4: scripts/run_arm.py --arm D --split validation --run val-q4  [llama-server: models/gguf/c-q4_k_m.gguf]
+    d-q8: scripts/run_arm.py --arm D --split validation --run val-q8  [llama-server: models/gguf/c-q8_0.gguf]
+5-latency: one email at a time: 100 emails x 3 repeats after 5 warm-up, for C, D-Q4, D-Q8
+    lat-c: scripts/bench_latency.py --arm C --run lat-c --threads 4 --conditions machine is free (owner), 2026-12-09 --adapter adapters/c
+    lat-q4: scripts/bench_latency.py --arm D --run lat-q4 --threads 4 --conditions machine is free (owner), 2026-12-09  [llama-server: models/gguf/c-q4_k_m.gguf]
+    lat-q8: scripts/bench_latency.py --arm D --run lat-q8 --threads 4 --conditions machine is free (owner), 2026-12-09  [llama-server: models/gguf/c-q8_0.gguf]
+measuring CPU for 30 s ...
+OK         11,343  models/qwen3-0.6b/LICENSE: ok
+OK            726  models/qwen3-0.6b/config.json: ok
+OK            239  models/qwen3-0.6b/generation_config.json: ok
+OK      1,671,853  models/qwen3-0.6b/merges.txt: ok
+OK  1,503,300,328  models/qwen3-0.6b/model.safetensors: ok
+OK     11,422,654  models/qwen3-0.6b/tokenizer.json: ok
+OK          9,732  models/qwen3-0.6b/tokenizer_config.json: ok
+OK      2,776,833  models/qwen3-0.6b/vocab.json: ok
+OK     25,610,817  tools/dl/llama-bin/llama-b13006-bin-win-cpu-x64.zip: ok
+OK     42,982,755  tools/dl/llama-src/llama.cpp-b13006.zip: recorded (no published digest)
+OK    126,738,207  tools/wheels/torch-2.15.0-cp312-cp312-win_amd64.whl: ok
+OK        389,390  tools/wheels/pypi/accelerate-1.16.0-py3-none-any.whl: ok
+OK          5,286  tools/wheels/pypi/annotated_doc-0.0.7-py3-none-any.whl: ok
+OK        126,163  tools/wheels/pypi/click-8.5.1-py3-none-any.whl: ok
+OK        221,738  tools/wheels/pypi/fsspec-2026.9.0-py3-none-any.whl: ok
+OK      4,147,924  tools/wheels/pypi/hf_xet-1.8.2-cp38-abi3-win_amd64.whl: ok
+OK        867,114  tools/wheels/pypi/huggingface_hub-2.6.0-py3-none-any.whl: ok
+OK        134,899  tools/wheels/pypi/jinja2-3.1.6-py3-none-any.whl: ok
+OK      2,605,090  tools/wheels/pypi/kernels-0.19.1-cp310-abi3-win_amd64.whl: ok
+OK         14,303  tools/wheels/pypi/markupsafe-3.0.4-cp312-cp312-win_amd64.whl: ok
+OK        536,198  tools/wheels/pypi/mpmath-1.3.0-py3-none-any.whl: ok
+OK      2,142,205  tools/wheels/pypi/networkx-3.7-py3-none-any.whl: ok
+OK     12,580,189  tools/wheels/pypi/numpy-2.5.5-cp312-cp312-win_amd64.whl: ok
+OK        886,740  tools/wheels/pypi/peft-0.22.0-py3-none-any.whl: ok
+OK        137,737  tools/wheels/pypi/psutil-7.2.2-cp37-abi3-win_amd64.whl: ok
+OK        154,452  tools/wheels/pypi/pyyaml-6.0.4-cp312-cp312-win_amd64.whl: ok
+OK        284,352  tools/wheels/pypi/regex-2026.12.6-cp312-cp312-win_amd64.whl: ok
+OK        355,540  tools/wheels/pypi/safetensors-0.8.0-cp310-abi3-win_amd64.whl: ok
+OK        876,263  tools/wheels/pypi/setuptools-84.2.1-py3-none-any.whl: ok
+OK          9,755  tools/wheels/pypi/shellingham-1.5.4-py2.py3-none-any.whl: ok
+OK      6,299,353  tools/wheels/pypi/sympy-1.14.0-py3-none-any.whl: ok
+OK      2,872,101  tools/wheels/pypi/tokenizers-0.23.3-cp310-abi3-win_amd64.whl: ok
+OK         55,467  tools/wheels/pypi/tomlkit-0.15.3-py3-none-any.whl: ok
+OK         80,199  tools/wheels/pypi/tqdm-4.70.1-py3-none-any.whl: ok
+OK     13,964,094  tools/wheels/pypi/transformers-5.26.0-py3-none-any.whl: ok
+OK        121,082  tools/wheels/pypi/typer-0.29.3-py3-none-any.whl: ok
+preflight: mains True, battery 94%, CPU 28%, 45 GB free
+REFUSED: CPU 28% busy, above the 25% limit; something else is running
+1-zero-shot: B0 on the 500 validation emails
+    b0: scripts/run_arm.py --arm B0 --split validation --run val --threads 4
+2-five-shot: B5: the prefix cache checked against full prompts on 20 emails, then the 500
+    b5-check-full: scripts/run_arm.py --arm B5 --split validation --run b5check-full --limit 20 --no-prefix-cache --threads 4
+    b5-check-cache: scripts/run_arm.py --arm B5 --split validation --run b5check-cache --limit 20 --threads 4
+    b5-check-compare: @compare-b5
+    b5: scripts/run_arm.py --arm B5 --split validation --run val --threads 4
+3-fine-tune: train C (checkpointed, resumable), then C on the 500
+    train-c: scripts/train_c.py --threads 4
+    c: scripts/run_arm.py --arm C --split validation --run val --adapter adapters/c --threads 4
+4-quantize: merged C -> GGUF F16 -> Q4_K_M and Q8_0; D on the 500 with each
+    extract-llama: scripts/extract_llama.py
+    gguf: scripts/make_gguf.py
+    d-q4: scripts/run_arm.py --arm D --split validation --run val-q4  [llama-server: models/gguf/c-q4_k_m.gguf]
+    d-q8: scripts/run_arm.py --arm D --split validation --run val-q8  [llama-server: models/gguf/c-q8_0.gguf]
+5-latency: one email at a time: 100 emails x 3 repeats after 5 warm-up, for C, D-Q4, D-Q8
+    lat-c: scripts/bench_latency.py --arm C --run lat-c --threads 4 --conditions machine is free (owner), 2026-12-09 --adapter adapters/c
+    lat-q4: scripts/bench_latency.py --arm D --run lat-q4 --threads 4 --conditions machine is free (owner), 2026-12-09  [llama-server: models/gguf/c-q4_k_m.gguf]
+    lat-q8: scripts/bench_latency.py --arm D --run lat-q8 --threads 4 --conditions machine is free (owner), 2026-12-09  [llama-server: models/gguf/c-q8_0.gguf]
+measuring CPU for 30 s ...
+OK         11,343  models/qwen3-0.6b/LICENSE: ok
+OK            726  models/qwen3-0.6b/config.json: ok
+OK            239  models/qwen3-0.6b/generation_config.json: ok
+OK      1,671,853  models/qwen3-0.6b/merges.txt: ok
+OK  1,503,300,328  models/qwen3-0.6b/model.safetensors: ok
+OK     11,422,654  models/qwen3-0.6b/tokenizer.json: ok
+OK          9,732  models/qwen3-0.6b/tokenizer_config.json: ok
+OK      2,776,833  models/qwen3-0.6b/vocab.json: ok
+OK     25,610,817  tools/dl/llama-bin/llama-b13006-bin-win-cpu-x64.zip: ok
+OK     42,982,755  tools/dl/llama-src/llama.cpp-b13006.zip: recorded (no published digest)
+OK    126,738,207  tools/wheels/torch-2.15.0-cp312-cp312-win_amd64.whl: ok
+OK        389,390  tools/wheels/pypi/accelerate-1.16.0-py3-none-any.whl: ok
+OK          5,286  tools/wheels/pypi/annotated_doc-0.0.7-py3-none-any.whl: ok
+OK        126,163  tools/wheels/pypi/click-8.5.1-py3-none-any.whl: ok
+OK        221,738  tools/wheels/pypi/fsspec-2026.9.0-py3-none-any.whl: ok
+OK      4,147,924  tools/wheels/pypi/hf_xet-1.8.2-cp38-abi3-win_amd64.whl: ok
+OK        867,114  tools/wheels/pypi/huggingface_hub-2.6.0-py3-none-any.whl: ok
+OK        134,899  tools/wheels/pypi/jinja2-3.1.6-py3-none-any.whl: ok
+OK      2,605,090  tools/wheels/pypi/kernels-0.19.1-cp310-abi3-win_amd64.whl: ok
+OK         14,303  tools/wheels/pypi/markupsafe-3.0.4-cp312-cp312-win_amd64.whl: ok
+OK        536,198  tools/wheels/pypi/mpmath-1.3.0-py3-none-any.whl: ok
+OK      2,142,205  tools/wheels/pypi/networkx-3.7-py3-none-any.whl: ok
+OK     12,580,189  tools/wheels/pypi/numpy-2.5.5-cp312-cp312-win_amd64.whl: ok
+OK        886,740  tools/wheels/pypi/peft-0.22.0-py3-none-any.whl: ok
+OK        137,737  tools/wheels/pypi/psutil-7.2.2-cp37-abi3-win_amd64.whl: ok
+OK        154,452  tools/wheels/pypi/pyyaml-6.0.4-cp312-cp312-win_amd64.whl: ok
+OK        284,352  tools/wheels/pypi/regex-2026.12.6-cp312-cp312-win_amd64.whl: ok
+OK        355,540  tools/wheels/pypi/safetensors-0.8.0-cp310-abi3-win_amd64.whl: ok
+OK        876,263  tools/wheels/pypi/setuptools-84.2.1-py3-none-any.whl: ok
+OK          9,755  tools/wheels/pypi/shellingham-1.5.4-py2.py3-none-any.whl: ok
+OK      6,299,353  tools/wheels/pypi/sympy-1.14.0-py3-none-any.whl: ok
+OK      2,872,101  tools/wheels/pypi/tokenizers-0.23.3-cp310-abi3-win_amd64.whl: ok
+OK         55,467  tools/wheels/pypi/tomlkit-0.15.3-py3-none-any.whl: ok
+OK         80,199  tools/wheels/pypi/tqdm-4.70.1-py3-none-any.whl: ok
+OK     13,964,094  tools/wheels/pypi/transformers-5.26.0-py3-none-any.whl: ok
+OK        121,082  tools/wheels/pypi/typer-0.29.3-py3-none-any.whl: ok
+preflight: mains True, battery 98%, CPU 27%, 45 GB free
+REFUSED: CPU 27% busy, above the 25% limit; something else is running
+1-zero-shot: B0 on the 500 validation emails
+    b0: scripts/run_arm.py --arm B0 --split validation --run val --threads 4
+2-five-shot: B5: the prefix cache checked against full prompts on 20 emails, then the 500
+    b5-check-full: scripts/run_arm.py --arm B5 --split validation --run b5check-full --limit 20 --no-prefix-cache --threads 4
+    b5-check-cache: scripts/run_arm.py --arm B5 --split validation --run b5check-cache --limit 20 --threads 4
+    b5-check-compare: @compare-b5
+    b5: scripts/run_arm.py --arm B5 --split validation --run val --threads 4
+3-fine-tune: train C (checkpointed, resumable), then C on the 500
+    train-c: scripts/train_c.py --threads 4
+    c: scripts/run_arm.py --arm C --split validation --run val --adapter adapters/c --threads 4
+4-quantize: merged C -> GGUF F16 -> Q4_K_M and Q8_0; D on the 500 with each
+    extract-llama: scripts/extract_llama.py
+    gguf: scripts/make_gguf.py
+    d-q4: scripts/run_arm.py --arm D --split validation --run val-q4  [llama-server: models/gguf/c-q4_k_m.gguf]
+    d-q8: scripts/run_arm.py --arm D --split validation --run val-q8  [llama-server: models/gguf/c-q8_0.gguf]
+5-latency: one email at a time: 100 emails x 3 repeats after 5 warm-up, for C, D-Q4, D-Q8
+    lat-c: scripts/bench_latency.py --arm C --run lat-c --threads 4 --conditions machine is free (owner), 2026-12-09 --adapter adapters/c
+    lat-q4: scripts/bench_latency.py --arm D --run lat-q4 --threads 4 --conditions machine is free (owner), 2026-12-09  [llama-server: models/gguf/c-q4_k_m.gguf]
+    lat-q8: scripts/bench_latency.py --arm D --run lat-q8 --threads 4 --conditions machine is free (owner), 2026-12-09  [llama-server: models/gguf/c-q8_0.gguf]
+measuring CPU for 30 s ...
+OK         11,343  models/qwen3-0.6b/LICENSE: ok
+OK            726  models/qwen3-0.6b/config.json: ok
+OK            239  models/qwen3-0.6b/generation_config.json: ok
+OK      1,671,853  models/qwen3-0.6b/merges.txt: ok
+OK  1,503,300,328  models/qwen3-0.6b/model.safetensors: ok
+OK     11,422,654  models/qwen3-0.6b/tokenizer.json: ok
+OK          9,732  models/qwen3-0.6b/tokenizer_config.json: ok
+OK      2,776,833  models/qwen3-0.6b/vocab.json: ok
+OK     25,610,817  tools/dl/llama-bin/llama-b13006-bin-win-cpu-x64.zip: ok
+OK     42,982,755  tools/dl/llama-src/llama.cpp-b13006.zip: recorded (no published digest)
+OK    126,738,207  tools/wheels/torch-2.15.0-cp312-cp312-win_amd64.whl: ok
+OK        389,390  tools/wheels/pypi/accelerate-1.16.0-py3-none-any.whl: ok
+OK          5,286  tools/wheels/pypi/annotated_doc-0.0.7-py3-none-any.whl: ok
+OK        126,163  tools/wheels/pypi/click-8.5.1-py3-none-any.whl: ok
+OK        221,738  tools/wheels/pypi/fsspec-2026.9.0-py3-none-any.whl: ok
+OK      4,147,924  tools/wheels/pypi/hf_xet-1.8.2-cp38-abi3-win_amd64.whl: ok
+OK        867,114  tools/wheels/pypi/huggingface_hub-2.6.0-py3-none-any.whl: ok
+OK        134,899  tools/wheels/pypi/jinja2-3.1.6-py3-none-any.whl: ok
+OK      2,605,090  tools/wheels/pypi/kernels-0.19.1-cp310-abi3-win_amd64.whl: ok
+OK         14,303  tools/wheels/pypi/markupsafe-3.0.4-cp312-cp312-win_amd64.whl: ok
+OK        536,198  tools/wheels/pypi/mpmath-1.3.0-py3-none-any.whl: ok
+OK      2,142,205  tools/wheels/pypi/networkx-3.7-py3-none-any.whl: ok
+OK     12,580,189  tools/wheels/pypi/numpy-2.5.5-cp312-cp312-win_amd64.whl: ok
+OK        886,740  tools/wheels/pypi/peft-0.22.0-py3-none-any.whl: ok
+OK        137,737  tools/wheels/pypi/psutil-7.2.2-cp37-abi3-win_amd64.whl: ok
+OK        154,452  tools/wheels/pypi/pyyaml-6.0.4-cp312-cp312-win_amd64.whl: ok
+OK        284,352  tools/wheels/pypi/regex-2026.12.6-cp312-cp312-win_amd64.whl: ok
+OK        355,540  tools/wheels/pypi/safetensors-0.8.0-cp310-abi3-win_amd64.whl: ok
+OK        876,263  tools/wheels/pypi/setuptools-84.2.1-py3-none-any.whl: ok
+OK          9,755  tools/wheels/pypi/shellingham-1.5.4-py2.py3-none-any.whl: ok
+OK      6,299,353  tools/wheels/pypi/sympy-1.14.0-py3-none-any.whl: ok
+OK      2,872,101  tools/wheels/pypi/tokenizers-0.23.3-cp310-abi3-win_amd64.whl: ok
+OK         55,467  tools/wheels/pypi/tomlkit-0.15.3-py3-none-any.whl: ok
+OK         80,199  tools/wheels/pypi/tqdm-4.70.1-py3-none-any.whl: ok
+OK     13,964,094  tools/wheels/pypi/transformers-5.26.0-py3-none-any.whl: ok
+OK        121,082  tools/wheels/pypi/typer-0.29.3-py3-none-any.whl: ok
+preflight: mains True, battery 99%, CPU 12%, 45 GB free
+2026-12-09T23:31:15Z preflight OK: CPU 12% over 30 s, mains power, 45 GB free
+2026-12-09T23:31:15Z keep-awake requested
+2026-12-09T23:31:15Z run resumed (done: b0, b5-check-full, b5-check-cache, b5-check-compare, b5, train-c)
+2026-12-09T23:31:15Z step 3-fine-tune: train C (checkpointed, resumable), then C on the 500
+2026-12-09T23:31:15Z   train-c: start
+2026-12-10T01:20:33Z STOPPED in train-c after a checkpoint; run again to resume from it.
+2026-12-10T01:20:33Z keep-awake released
+1-zero-shot: B0 on the 500 validation emails
+    b0: scripts/run_arm.py --arm B0 --split validation --run val --threads 4
+2-five-shot: B5: the prefix cache checked against full prompts on 20 emails, then the 500
+    b5-check-full: scripts/run_arm.py --arm B5 --split validation --run b5check-full --limit 20 --no-prefix-cache --threads 4
+    b5-check-cache: scripts/run_arm.py --arm B5 --split validation --run b5check-cache --limit 20 --threads 4
+    b5-check-compare: @compare-b5
+    b5: scripts/run_arm.py --arm B5 --split validation --run val --threads 4
+3-fine-tune: train C (checkpointed, resumable), then C on the 500
+    train-c: scripts/train_c.py --threads 4
+    c: scripts/run_arm.py --arm C --split validation --run val --adapter adapters/c --threads 4
+4-quantize: merged C -> GGUF F16 -> Q4_K_M and Q8_0; D on the 500 with each
+    extract-llama: scripts/extract_llama.py
+    gguf: scripts/make_gguf.py
+    d-q4: scripts/run_arm.py --arm D --split validation --run val-q4  [llama-server: models/gguf/c-q4_k_m.gguf]
+    d-q8: scripts/run_arm.py --arm D --split validation --run val-q8  [llama-server: models/gguf/c-q8_0.gguf]
+5-latency: one email at a time: 100 emails x 3 repeats after 5 warm-up, for C, D-Q4, D-Q8
+    lat-c: scripts/bench_latency.py --arm C --run lat-c --threads 4 --conditions machine is free (owner), 2026-12-10 --adapter adapters/c
+    lat-q4: scripts/bench_latency.py --arm D --run lat-q4 --threads 4 --conditions machine is free (owner), 2026-12-10  [llama-server: models/gguf/c-q4_k_m.gguf]
+    lat-q8: scripts/bench_latency.py --arm D --run lat-q8 --threads 4 --conditions machine is free (owner), 2026-12-10  [llama-server: models/gguf/c-q8_0.gguf]
+measuring CPU for 30 s ...
+OK         11,343  models/qwen3-0.6b/LICENSE: ok
+OK            726  models/qwen3-0.6b/config.json: ok
+OK            239  models/qwen3-0.6b/generation_config.json: ok
+OK      1,671,853  models/qwen3-0.6b/merges.txt: ok
+OK  1,503,300,328  models/qwen3-0.6b/model.safetensors: ok
+OK     11,422,654  models/qwen3-0.6b/tokenizer.json: ok
+OK          9,732  models/qwen3-0.6b/tokenizer_config.json: ok
+OK      2,776,833  models/qwen3-0.6b/vocab.json: ok
+OK     25,610,817  tools/dl/llama-bin/llama-b13006-bin-win-cpu-x64.zip: ok
+OK     42,982,755  tools/dl/llama-src/llama.cpp-b13006.zip: recorded (no published digest)
+OK    126,738,207  tools/wheels/torch-2.15.0-cp312-cp312-win_amd64.whl: ok
+OK        389,390  tools/wheels/pypi/accelerate-1.16.0-py3-none-any.whl: ok
+OK          5,286  tools/wheels/pypi/annotated_doc-0.0.7-py3-none-any.whl: ok
+OK        126,163  tools/wheels/pypi/click-8.5.1-py3-none-any.whl: ok
+OK        221,738  tools/wheels/pypi/fsspec-2026.9.0-py3-none-any.whl: ok
+OK      4,147,924  tools/wheels/pypi/hf_xet-1.8.2-cp38-abi3-win_amd64.whl: ok
+OK        867,114  tools/wheels/pypi/huggingface_hub-2.6.0-py3-none-any.whl: ok
+OK        134,899  tools/wheels/pypi/jinja2-3.1.6-py3-none-any.whl: ok
+OK      2,605,090  tools/wheels/pypi/kernels-0.19.1-cp310-abi3-win_amd64.whl: ok
+OK         14,303  tools/wheels/pypi/markupsafe-3.0.4-cp312-cp312-win_amd64.whl: ok
+OK        536,198  tools/wheels/pypi/mpmath-1.3.0-py3-none-any.whl: ok
+OK      2,142,205  tools/wheels/pypi/networkx-3.7-py3-none-any.whl: ok
+OK     12,580,189  tools/wheels/pypi/numpy-2.5.5-cp312-cp312-win_amd64.whl: ok
+OK        886,740  tools/wheels/pypi/peft-0.22.0-py3-none-any.whl: ok
+OK        137,737  tools/wheels/pypi/psutil-7.2.2-cp37-abi3-win_amd64.whl: ok
+OK        154,452  tools/wheels/pypi/pyyaml-6.0.4-cp312-cp312-win_amd64.whl: ok
+OK        284,352  tools/wheels/pypi/regex-2026.12.6-cp312-cp312-win_amd64.whl: ok
+OK        355,540  tools/wheels/pypi/safetensors-0.8.0-cp310-abi3-win_amd64.whl: ok
+OK        876,263  tools/wheels/pypi/setuptools-84.2.1-py3-none-any.whl: ok
+OK          9,755  tools/wheels/pypi/shellingham-1.5.4-py2.py3-none-any.whl: ok
+OK      6,299,353  tools/wheels/pypi/sympy-1.14.0-py3-none-any.whl: ok
+OK      2,872,101  tools/wheels/pypi/tokenizers-0.23.3-cp310-abi3-win_amd64.whl: ok
+OK         55,467  tools/wheels/pypi/tomlkit-0.15.3-py3-none-any.whl: ok
+OK         80,199  tools/wheels/pypi/tqdm-4.70.1-py3-none-any.whl: ok
+OK     13,964,094  tools/wheels/pypi/transformers-5.26.0-py3-none-any.whl: ok
+OK        121,082  tools/wheels/pypi/typer-0.29.3-py3-none-any.whl: ok
+preflight: mains True, battery 12%, CPU 83%, 44 GB free
+REFUSED: CPU 83% busy, above the 25% limit; something else is running
+1-zero-shot: B0 on the 500 validation emails
+    b0: scripts/run_arm.py --arm B0 --split validation --run val --threads 4
+2-five-shot: B5: the prefix cache checked against full prompts on 20 emails, then the 500
+    b5-check-full: scripts/run_arm.py --arm B5 --split validation --run b5check-full --limit 20 --no-prefix-cache --threads 4
+    b5-check-cache: scripts/run_arm.py --arm B5 --split validation --run b5check-cache --limit 20 --threads 4
+    b5-check-compare: @compare-b5
+    b5: scripts/run_arm.py --arm B5 --split validation --run val --threads 4
+3-fine-tune: train C (checkpointed, resumable), then C on the 500
+    train-c: scripts/train_c.py --threads 4
+    c: scripts/run_arm.py --arm C --split validation --run val --adapter adapters/c --threads 4
+4-quantize: merged C -> GGUF F16 -> Q4_K_M and Q8_0; D on the 500 with each
+    extract-llama: scripts/extract_llama.py
+    gguf: scripts/make_gguf.py
+    d-q4: scripts/run_arm.py --arm D --split validation --run val-q4  [llama-server: models/gguf/c-q4_k_m.gguf]
+    d-q8: scripts/run_arm.py --arm D --split validation --run val-q8  [llama-server: models/gguf/c-q8_0.gguf]
+5-latency: one email at a time: 100 emails x 3 repeats after 5 warm-up, for C, D-Q4, D-Q8
+    lat-c: scripts/bench_latency.py --arm C --run lat-c --threads 4 --conditions machine is free (owner), 2026-12-10 --adapter adapters/c
+    lat-q4: scripts/bench_latency.py --arm D --run lat-q4 --threads 4 --conditions machine is free (owner), 2026-12-10  [llama-server: models/gguf/c-q4_k_m.gguf]
+    lat-q8: scripts/bench_latency.py --arm D --run lat-q8 --threads 4 --conditions machine is free (owner), 2026-12-10  [llama-server: models/gguf/c-q8_0.gguf]
+measuring CPU for 30 s ...
+OK         11,343  models/qwen3-0.6b/LICENSE: ok
+OK            726  models/qwen3-0.6b/config.json: ok
+OK            239  models/qwen3-0.6b/generation_config.json: ok
+OK      1,671,853  models/qwen3-0.6b/merges.txt: ok
+OK  1,503,300,328  models/qwen3-0.6b/model.safetensors: ok
+OK     11,422,654  models/qwen3-0.6b/tokenizer.json: ok
+OK          9,732  models/qwen3-0.6b/tokenizer_config.json: ok
+OK      2,776,833  models/qwen3-0.6b/vocab.json: ok
+OK     25,610,817  tools/dl/llama-bin/llama-b13006-bin-win-cpu-x64.zip: ok
+OK     42,982,755  tools/dl/llama-src/llama.cpp-b13006.zip: recorded (no published digest)
+OK    126,738,207  tools/wheels/torch-2.15.0-cp312-cp312-win_amd64.whl: ok
+OK        389,390  tools/wheels/pypi/accelerate-1.16.0-py3-none-any.whl: ok
+OK          5,286  tools/wheels/pypi/annotated_doc-0.0.7-py3-none-any.whl: ok
+OK        126,163  tools/wheels/pypi/click-8.5.1-py3-none-any.whl: ok
+OK        221,738  tools/wheels/pypi/fsspec-2026.9.0-py3-none-any.whl: ok
+OK      4,147,924  tools/wheels/pypi/hf_xet-1.8.2-cp38-abi3-win_amd64.whl: ok
+OK        867,114  tools/wheels/pypi/huggingface_hub-2.6.0-py3-none-any.whl: ok
+OK        134,899  tools/wheels/pypi/jinja2-3.1.6-py3-none-any.whl: ok
+OK      2,605,090  tools/wheels/pypi/kernels-0.19.1-cp310-abi3-win_amd64.whl: ok
+OK         14,303  tools/wheels/pypi/markupsafe-3.0.4-cp312-cp312-win_amd64.whl: ok
+OK        536,198  tools/wheels/pypi/mpmath-1.3.0-py3-none-any.whl: ok
+OK      2,142,205  tools/wheels/pypi/networkx-3.7-py3-none-any.whl: ok
+OK     12,580,189  tools/wheels/pypi/numpy-2.5.5-cp312-cp312-win_amd64.whl: ok
+OK        886,740  tools/wheels/pypi/peft-0.22.0-py3-none-any.whl: ok
+OK        137,737  tools/wheels/pypi/psutil-7.2.2-cp37-abi3-win_amd64.whl: ok
+OK        154,452  tools/wheels/pypi/pyyaml-6.0.4-cp312-cp312-win_amd64.whl: ok
+OK        284,352  tools/wheels/pypi/regex-2026.12.6-cp312-cp312-win_amd64.whl: ok
+OK        355,540  tools/wheels/pypi/safetensors-0.8.0-cp310-abi3-win_amd64.whl: ok
+OK        876,263  tools/wheels/pypi/setuptools-84.2.1-py3-none-any.whl: ok
+OK          9,755  tools/wheels/pypi/shellingham-1.5.4-py2.py3-none-any.whl: ok
+OK      6,299,353  tools/wheels/pypi/sympy-1.14.0-py3-none-any.whl: ok
+OK      2,872,101  tools/wheels/pypi/tokenizers-0.23.3-cp310-abi3-win_amd64.whl: ok
+OK         55,467  tools/wheels/pypi/tomlkit-0.15.3-py3-none-any.whl: ok
+OK         80,199  tools/wheels/pypi/tqdm-4.70.1-py3-none-any.whl: ok
+OK     13,964,094  tools/wheels/pypi/transformers-5.26.0-py3-none-any.whl: ok
+OK        121,082  tools/wheels/pypi/typer-0.29.3-py3-none-any.whl: ok
+preflight: mains True, battery 32%, CPU 25%, 44 GB free
+2026-12-10T20:32:27Z preflight OK: CPU 25% over 30 s, mains power, 44 GB free
+2026-12-10T20:32:27Z keep-awake requested
+2026-12-10T20:32:27Z run resumed (done: b0, b5-check-full, b5-check-cache, b5-check-compare, b5, train-c)
+2026-12-10T20:32:27Z step 3-fine-tune: train C (checkpointed, resumable), then C on the 500
+2026-12-10T20:32:27Z   train-c: start
+2026-12-10T20:52:08Z STOPPED in train-c after a checkpoint; run again to resume from it.
+2026-12-10T20:52:08Z keep-awake released

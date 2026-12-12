@@ -1,0 +1,26 @@
+# SHA-256 of every held-out and transfer answer file the scorer reads (CRLF read as LF).
+# B0, B5 and C held-out answers are in the private store vamsialladev/stage19-heldout (results/runs/heldout/).
+9f777393fc43753ff3c5d06f45f17a746ccc2fd2201f813128d8791ab7832ad4  results/runs/heldout-1/A-heldout.jsonl
+663c0e3add1500f5e8d9f6e261d1a6f276590da55f48f3c86f88f391ab3d5195  results/runs/heldout-1/A-heldout.summary.json
+38e246926c65501a1d5262a23277ab5ece8a5700846d3fc4e574221010f41490  results/runs/heldout-2/A-heldout.jsonl
+85637c153ec363745912fceb0fcfbd1b7824fdf47fa7d33c1d776fc55ebf476f  results/runs/heldout-2/A-heldout.summary.json
+d14aca3af9fa15707e0f85b692d0506da181d79ef0063823f5457939d321a450  results/runs/heldout-3/A-heldout.jsonl
+f270b503d23ade8ffe5564aeda173bfb069c021f2fec95e17fc0abc7e98f9065  results/runs/heldout-3/A-heldout.summary.json
+5a912a88bc08d4c02f2c7260a8d219e7939cae42a516c0debaa7017c5473d5f3  results/runs/heldout-batch/A-batch-heldout.jsonl
+7fe6e1f7ba1789f30da69cd6dfe2a7f2b184220788a76560a79bec1c85f39ea9  results/runs/heldout-batch/A-batch-heldout.summary.json
+c9cc9916f359e7a2c07b6b641c585aa17c4d6255ee5c0edbe74f61cf6d7fd6fd  results/runs/heldout-q4/D-heldout.jsonl
+1500aef9933ccb2af642e05805f1ba3289a5e41f34fc50b8ea9716f23c2428ba  results/runs/heldout-q4/D-heldout.summary.json
+29afc9cb35634e804945b9a6f1bca88c408169b9c0040ebc50f6aee801696c37  results/runs/heldout/B0-heldout.jsonl
+91b53b796a4abfe9e1345fb3e71ab4ae325c321c5e9408d0982ce2245d25505b  results/runs/heldout/B0-heldout.summary.json
+9021992f9719f6e3790415e5070ff84ca0f865e591f72ac34387f6ec5b9ab987  results/runs/heldout/B5-heldout.jsonl
+e7a12517777edff31a5b3694d868cd2a768ee95b2369f8ee46185a83cd4d2a1d  results/runs/heldout/B5-heldout.summary.json
+1456f5dbd8053a80070699d6b8847ea702b80adcacbde07aafd89a173b4c58da  results/runs/heldout/C-heldout.jsonl
+9d344b5c724f9553a28d2cc6919d1ede98ebf8028b928a733181793474ebced1  results/runs/heldout/C-heldout.summary.json
+914ad047fd8927cf57cdc6d0b792267a54a381a73f104ab4702286b88bdfa717  results/runs/transfer-q4/D-transfer.jsonl
+0e750a80894b9d17d0bda4785eb66a27c36993f3d24da0a4ff2850085d13a856  results/runs/transfer-q4/D-transfer.summary.json
+a0a7ca77ea4e9fb22ae3d38b699e441a77433baade598aa0308041b776fd096c  results/runs/transfer/B0-transfer.jsonl
+3625a784be209a93b8b0879e0acc34dd786736cd8dd3dc948ade23190f4998a5  results/runs/transfer/B0-transfer.summary.json
+a001c873fe91460e210ce7cc0531eb91abaf4253afd125025269ca0684d1857c  results/runs/transfer/B5-transfer.jsonl
+5bf7e39f46326a004ab9fefb7020e68edea9d2fe856a27d753302766ed04a44d  results/runs/transfer/B5-transfer.summary.json
+be0cc1d4c10b1b7476b56e67957969add70f2727db4f0df7e671145c6dfe2c53  results/runs/transfer/C-transfer.jsonl
+fc87e726c6c68adf8983dd73bb9739e0aed96e8af1967fa6d163ec2bb6aeca27  results/runs/transfer/C-transfer.summary.json
