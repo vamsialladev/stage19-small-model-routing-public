@@ -7,7 +7,7 @@
 # 5.26.0 refuses to load any model without kernels 0.19.x, and the image has neither. kernels is the Linux cp312
 # wheel (the laptop runs the same version as its Windows wheel).
 # torch stays the image's 2.14 (recorded in the pod's info.txt). Checked in CI's "Pod image" job before any pod.
-transformers==5.26.0 --hash=sha256:2d004b7a9b721d2ce91cacdedc938215cdf5627a1cb4bf86a0e9c3d314a62dd1
+transformers==5.27.0 --hash=sha256:ce1887eb0c67d2d2a9fb7638c3f979a4b0619845ac9343a88a0c3bf7068d3b84 --hash=sha256:e01dad916e1ac27a24b7d2c3559baf41ed43bfa47541d414fb58fabbe14243dc
 peft==0.22.0 --hash=sha256:397f09710e3e1b6ad730211468839aa271732b51a50e99d4f44f2a6e8d9a9f0b
 accelerate==1.16.0 --hash=sha256:180885b6d7b05a19dc2dd6f722c5ce930f615e81e9e5f79d3ca910ddb9e6859e
 kernels==0.19.1 --hash=sha256:e17104ea57199cac5fa61623c2dbc0a643a902e3c0acdefc574c332a57e0266c
