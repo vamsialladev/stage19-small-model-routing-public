@@ -7,6 +7,9 @@ versioning.
 
 ### Added
 
+- `docs/pending-integration/INTEGRATION_ITEMS.md`: the owner's finishing list, item by item. The Stage 17 gateway
+  switch is recorded as not applicable (Stage 19 never used a gateway). Verification-log row 51: numbers checked (none
+  changed), gitleaks clean on the full history of both repositories and the site.
 - README "Try it live" link to the deployed Results Explorer
   (https://stage19-small-model-routing-explorer.streamlit.app/). The Links job also checks each `*.streamlit.app`
   link at the app's status API (200 while it exists and is public, 404 once deleted or private), since Community

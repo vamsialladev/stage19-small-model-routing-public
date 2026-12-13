@@ -38,8 +38,8 @@ Not said, on purpose: the arms table (A 91.7%, C 90.0%, D 88.8%) and the spend; 
 ## Notes for recording
 
 - Laptop on mains. Close other apps; 1280×800 window; no personal bookmarks or tabs on screen.
-- The Explorer runs locally: `python -m streamlit run explorer/streamlit_app.py` (no key, no model), or the hosted one
-  once the owner deploys it.
+- The Explorer runs locally: `python -m streamlit run explorer/streamlit_app.py` (no key, no model), or use the
+  hosted one: https://stage19-small-model-routing-explorer.streamlit.app/ (live since 2026-12-13).
 - Labels on screen at the end: "Simulated client engagement · synthetic data" and, if used, "AI-narrated".
 
 ## AI narration (used in docs/video/demo-ai-voice.mp4)
