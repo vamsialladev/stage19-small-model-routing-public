@@ -1,0 +1,16 @@
+........................................................................ [ 19%]
+........s............................................................... [ 38%]
+.........................................ss.................sssss....... [ 57%]
+........................................................................ [ 76%]
+........................................................................ [ 95%]
+..................                                                       [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_explorer.py:84: streamlit is not installed here
+SKIPPED [1] tests\test_pod_parts.py:171: runs in CI (ubuntu)
+SKIPPED [1] tests\test_pod_parts.py:189: bash -n runs in CI (ubuntu)
+SKIPPED [1] tests\test_pod_rehearsal.py:151: real-process rehearsal: runs in CI (ubuntu)
+SKIPPED [1] tests\test_pod_rehearsal.py:174: real-process rehearsal: runs in CI (ubuntu)
+SKIPPED [1] tests\test_pod_rehearsal.py:190: real-process rehearsal: runs in CI (ubuntu)
+SKIPPED [1] tests\test_pod_rehearsal.py:203: real-process rehearsal: runs in CI (ubuntu)
+SKIPPED [1] tests\test_pod_rehearsal.py:217: real-process rehearsal: runs in CI (ubuntu)
+370 passed, 8 skipped in 798.80s (0:13:18)
