@@ -7,6 +7,10 @@ versioning.
 
 ### Added
 
+- README "Try it live" link to the deployed Results Explorer
+  (https://stage19-small-model-routing-explorer.streamlit.app/). The Links job also checks each `*.streamlit.app`
+  link at the app's status API (200 while it exists and is public, 404 once deleted or private), since Community
+  Cloud sends anonymous checkers to a sign-in page.
 - Latency re-run on a free machine (`overnight.py --plan latency --machine-free`, new run names `lat-*-free`); the
   Explorer's latency figures now come from it (verification-log row 48). The shared-laptop records stay.
 - Repository docs to the portfolio standard: README, `docs/DECISIONS.md`, `docs/ARCHITECTURE.md`, `SECURITY.md`
