@@ -18,6 +18,10 @@ large API model? Pass marks were written before any training; the answer was no,
 **Demo video (1:41, AI-narrated):** [watch it with sound on vamsialla.com](https://vamsialla.com/projects/small-model-routing.html#demo) (GitHub can't play MP4 files from a repo) · [download the MP4](docs/video/demo-ai-voice.mp4) · captions burned in ([text](docs/video/demo-ai-voice.srt)). The narrator is an AI voice (Kokoro); my own-voice version will replace it.
 <!-- AI-NARRATED-DEMO:END -->
 
+**Try it live:** the [Results Explorer](https://stage19-small-model-routing-explorer.streamlit.app/) shows every
+stored result with its source. No model runs, no key is used, and the held-out emails are not in it. Free hosting:
+it may take about 30 seconds to wake.
+
 > **Published snapshot** of a private working repository (one commit, no history). The held-out emails and the per-email held-out answers are not here: only their SHA-256 hashes and the aggregate scores.
 
 ## At a glance

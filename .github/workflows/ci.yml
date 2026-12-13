@@ -97,3 +97,11 @@ jobs:
         with:
           args: --offline --no-progress --exclude-path sealed --exclude-path .venv "./**/*.md"
           fail: true
+      # Streamlit Community Cloud answers an anonymous checker at an app's page with 303 to its sign-in page. So each
+      # *.streamlit.app link is checked at that app's status API instead: 200 while the app exists and is public (awake
+      # or asleep), 404 once it is deleted or private. Only these links are checked online; a hidden app fails the job.
+      - name: lychee, live Streamlit apps exist and are public (status API)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --scheme https --max-retries 3 --exclude-path sealed --exclude-path .venv --exclude '.*' --include '\.streamlit\.app' --remap '^(https://[a-z0-9-]+\.streamlit\.app)(/.*)?$ $1/api/v2/app/status' "./**/*.md"
+          fail: true
